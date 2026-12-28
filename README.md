@@ -23,6 +23,16 @@ shows the pay in euros.
 
 It is unofficial and has no connection to the ministry that runs the site.
 
+## Install
+
+[**Chrome Web Store**](https://chromewebstore.google.com/detail/ecgpbbgkegbikflfbhamkdcehnkbgnhf),
+submitted on December 28, 2026 and waiting for Google's review.
+
+Until the page opens, download the zip from the
+[latest release](https://github.com/dineeek/drzavni-natjecaji/releases/latest),
+unzip it, switch on Developer mode in `chrome://extensions` and choose "Load
+unpacked".
+
 ## Features
 
 | Your jobs first | Saved jobs | Settings |
