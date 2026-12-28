@@ -26,7 +26,8 @@ describe('preferences', () => {
     expect(await loadPreferences()).toEqual({
       towns: [],
       educationLevels: [],
-      keywords: []
+      keywords: [],
+      notify: false
     });
   });
 
@@ -34,7 +35,8 @@ describe('preferences', () => {
     const preferences: IPreferences = {
       towns: ['Rijeka'],
       educationLevels: ['master'],
-      keywords: ['inspektor']
+      keywords: ['inspektor'],
+      notify: true
     };
     stubSyncStorage();
     await savePreferences(preferences);

@@ -1,14 +1,13 @@
 import type { IJob } from '../models/job.model';
 import type { IPreferences } from '../models/preferences.model';
+import { toPlainText } from './plain-text';
+import { hasSimilarWords } from './word-forms';
 
-const toWords = (text: string): string =>
-  text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/đ/g, 'd')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+export const isInTown = (job: IJob, town: string): boolean =>
+  ` ${toPlainText(job.town)} `.includes(` ${toPlainText(town)} `);
+
+export const hasKeyword = (job: IJob, keyword: string): boolean =>
+  hasSimilarWords(job.title, keyword);
 
 export const hasPreferences = ({
   towns,
@@ -23,16 +22,12 @@ export function isMatch(job: IJob, preferences: IPreferences): boolean {
   }
 
   const { towns, educationLevels, keywords } = preferences;
-  const jobTown = ` ${toWords(job.town)} `;
-  const jobTitle = toWords(job.title);
-  const fitsTown =
-    !towns.length || towns.some(town => jobTown.includes(` ${toWords(town)} `));
+  const fitsTown = !towns.length || towns.some(town => isInTown(job, town));
   const fitsEducation =
     !educationLevels.length ||
     educationLevels.some(level => job.educationLevels.includes(level));
   const fitsKeyword =
-    !keywords.length ||
-    keywords.some(keyword => jobTitle.includes(toWords(keyword)));
+    !keywords.length || keywords.some(keyword => hasKeyword(job, keyword));
 
   return fitsTown && fitsEducation && fitsKeyword;
 }

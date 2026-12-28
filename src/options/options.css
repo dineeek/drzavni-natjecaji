@@ -1,8 +1,9 @@
 @import '../styles/variables.css';
 
 main {
-  max-width: 480px;
-  padding: 24px 24px 16px;
+  max-width: 528px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;
 }
 
 h1 {
@@ -46,6 +47,10 @@ legend {
   background: var(--color-bg);
 }
 
+.add-row input::placeholder {
+  color: var(--color-soft);
+}
+
 .add-row button {
   border: 0;
   border-radius: 4px;
@@ -74,6 +79,12 @@ legend {
   padding-left: 10px;
   background: var(--color-tint);
   overflow-wrap: anywhere;
+}
+
+.count {
+  margin-left: 6px;
+  color: var(--color-soft);
+  white-space: pre;
 }
 
 .items button {
@@ -118,8 +129,34 @@ legend {
   accent-color: var(--color-accent);
 }
 
-.status {
-  min-height: 1.45em;
-  margin-top: 18px;
-  color: var(--color-soft);
+.pay-note {
+  margin-top: 24px;
+}
+
+.results {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 28px;
+  border: 1px solid var(--color-tint-line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: var(--color-tint);
+}
+
+.results:empty {
+  border: 0;
+  padding: 0;
+}
+
+.results strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.results > .hint {
+  flex: none;
 }

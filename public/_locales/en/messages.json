@@ -9,7 +9,7 @@
     "message": "Unofficial list of open civil service jobs in Croatia"
   },
   "labelDeadline": {
-    "message": "Apply by: $DATE$",
+    "message": "until $DATE$",
     "placeholders": {
       "date": {
         "content": "$1"
@@ -20,44 +20,28 @@
     "message": "Loading jobs."
   },
   "messageLoadError": {
-    "message": "Jobs are not available right now. Try again later."
-  },
-  "labelMatches": {
-    "message": "For you: $COUNT$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "labelOtherJobs": {
-    "message": "Other jobs: $COUNT$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+    "message": "Jobs are not available right now"
   },
   "messageNoPreferences": {
-    "message": "Add a place, education level or keyword in the settings to see your jobs at the top."
+    "message": "What job are you looking for?"
   },
   "labelSettings": {
     "message": "Settings"
   },
   "messageSettingsIntro": {
-    "message": "A job is for you when it fits everything you set here."
+    "message": "Choose what you are looking for. The number shows how many such jobs are open now."
   },
   "labelTowns": {
     "message": "Place of work"
   },
   "hintTowns": {
-    "message": "Add one or more places. With no place, all of Croatia counts."
+    "message": "With no place, all of Croatia counts."
   },
   "labelEducation": {
     "message": "Education"
   },
   "hintEducation": {
-    "message": "Check the levels you want to see. With none checked, all levels count."
+    "message": "With none checked, all levels count."
   },
   "educationPrimary": {
     "message": "Primary school (NKV)"
@@ -75,10 +59,10 @@
     "message": "Master's degree (VSS)"
   },
   "labelKeywords": {
-    "message": "Words in the job title"
+    "message": "Job"
   },
   "hintKeywords": {
-    "message": "Part of a word is enough, such as informati. With several words, one match is enough."
+    "message": "An occupation or a field. You can add more than one."
   },
   "buttonAdd": {
     "message": "Add"
@@ -92,12 +76,231 @@
     }
   },
   "messageSaved": {
-    "message": "Settings saved."
+    "message": "Saved"
   },
   "messageSaveError": {
     "message": "The settings weren't saved. Try again."
   },
   "messageSettingsLoadError": {
     "message": "The settings didn't load. Open this page again."
+  },
+  "newMatches_one": {
+    "message": "$COUNT$ new job for you",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newMatches_other": {
+    "message": "$COUNT$ new jobs for you",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "matches_one": {
+    "message": "$COUNT$ job for you",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "matches_other": {
+    "message": "$COUNT$ jobs for you",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openJobs_one": {
+    "message": "$COUNT$ open job",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openJobs_other": {
+    "message": "$COUNT$ open jobs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "otherJobs_one": {
+    "message": "$COUNT$ other job",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "otherJobs_other": {
+    "message": "$COUNT$ other jobs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "daysLeft_one": {
+    "message": "$COUNT$ day left",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "daysLeft_other": {
+    "message": "$COUNT$ days left",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLastDay": {
+    "message": "last day to apply"
+  },
+  "hintNoPreferences": {
+    "message": "Choose a job, place or education level. Your jobs will be at the top."
+  },
+  "buttonSetUp": {
+    "message": "Set up"
+  },
+  "messageNoMatches": {
+    "message": "No open jobs for you right now"
+  },
+  "hintNoMatches": {
+    "message": "$PREFERENCES$. New ones usually come out on Friday afternoon.",
+    "placeholders": {
+      "preferences": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelNew": {
+    "message": "new"
+  },
+  "labelSaved": {
+    "message": "Saved"
+  },
+  "labelReminder": {
+    "message": "reminder $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageDeadlinePassed": {
+    "message": "the deadline has passed"
+  },
+  "messageNoLongerOpen": {
+    "message": "no longer open"
+  },
+  "labelJob": {
+    "message": "Job"
+  },
+  "labelTown": {
+    "message": "Place"
+  },
+  "labelGrossPay": {
+    "message": "Gross"
+  },
+  "labelSearch": {
+    "message": "Search"
+  },
+  "placeholderSearch": {
+    "message": "Title, employer or place"
+  },
+  "messageNothingFound": {
+    "message": "No jobs for “$TEXT$”. Try a shorter word.",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "buttonSaveJob": {
+    "message": "Save: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelChecked": {
+    "message": "Checked on $DATE$ at $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "messageRefreshFailed": {
+    "message": "The refresh didn't work."
+  },
+  "buttonRetry": {
+    "message": "Try again"
+  },
+  "labelNotify": {
+    "message": "Tell me about new jobs and deadlines of saved jobs"
+  },
+  "labelNotifications": {
+    "message": "Notifications"
+  },
+  "hintNotifications": {
+    "message": "The check runs every three hours while Chrome is open."
+  },
+  "messageNotifyDenied": {
+    "message": "Chrome didn't allow notifications."
+  },
+  "hintPay": {
+    "message": "Gross pay is an estimate: the job coefficient times the official base of $AMOUNT$, and 90% of that for trainees. The seniority bonus is not included.",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "notificationReminder": {
+    "message": "Saved job: $DAYS$",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageNoOpenJobs": {
+    "message": "No jobs are open right now."
+  },
+  "placeholderKeywords": {
+    "message": "e.g. informatika, vozač, pravnik"
+  },
+  "placeholderTowns": {
+    "message": "e.g. Zagreb"
+  },
+  "hintNoResults": {
+    "message": "When such a job comes out, it will be at the top."
+  },
+  "labelFixedTerm": {
+    "message": "fixed term"
+  },
+  "labelPartTime": {
+    "message": "part-time ($HOURS$ h)",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
   }
 }

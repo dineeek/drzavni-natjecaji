@@ -1,0 +1,286 @@
+import { addDays, formatDay, getToday } from '../src/utils/dates.ts';
+import { evaluateInTarget } from './cdp-target.ts';
+import { expect, RECORDS, test } from './fixtures.ts';
+import { createRecord } from './selekcija-server.ts';
+
+const [INSPECTOR, CLERK, TECHNICIAN] = RECORDS;
+
+test('first opening leads to the settings where a place can be added', async ({
+  extension,
+  openPopup
+}) => {
+  const popup = await openPopup();
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    'Koji posao tražite?'
+  );
+  await expect(popup.getByRole('heading', { level: 2 })).toHaveText(
+    '3 otvorena natječaja'
+  );
+  await expect(popup.getByRole('listitem')).toHaveCount(3);
+
+  const [settings] = await Promise.all([
+    extension.context.waitForEvent('page'),
+    popup.getByRole('button', { name: 'Postavi', exact: true }).click()
+  ]);
+
+  await settings.getByLabel('Mjesto rada').fill('Rijeka');
+  await settings.keyboard.press('Enter');
+  await expect(settings.getByRole('listitem')).toHaveText(['Rijeka 2']);
+  await popup.reload();
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    '2 nova natječaja za Vas'
+  );
+});
+
+test('matches come first and are new only once', async ({
+  extension,
+  openPopup,
+  setPreferences
+}) => {
+  const readBadge = () =>
+    extension.serviceWorker.evaluate(() => chrome.action.getBadgeText({}));
+
+  await setPreferences({ towns: ['rijeka'] });
+  await expect.poll(readBadge).toBe('2');
+  const popup = await openPopup();
+  const match = popup.locator('.matches .job').first();
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    '2 nova natječaja za Vas'
+  );
+  await expect(match).toContainText('Inspektor');
+  await expect(match).toContainText('Općinski sud u Rijeci, VSS, još 5 dana');
+  await expect(match).toContainText('2.122 €');
+  await expect(popup.getByRole('heading', { level: 2 })).toHaveText(
+    '1 ostali natječaj'
+  );
+  await expect.poll(readBadge).toBe('');
+
+  await popup.reload();
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    '2 natječaja za Vas'
+  );
+});
+
+test('a week without a match says so', async ({
+  openPopup,
+  setPreferences
+}) => {
+  await setPreferences({ towns: ['Zadar'], educationLevels: ['master'] });
+  const popup = await openPopup();
+
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
+    'Trenutačno nema natječaja za Vas'
+  );
+  await expect(popup.locator('.head')).toContainText('Zadar, VSS');
+});
+
+test('search ignores accents and the columns sort', async ({ openPopup }) => {
+  const popup = await openPopup();
+  const titles = popup.locator('.title');
+
+  await expect(titles).toHaveText([
+    'Inspektor',
+    'Informatički tehničar',
+    'Referent'
+  ]);
+  await popup.getByRole('button', { name: 'Bruto' }).click();
+  await expect(titles.first()).toHaveText('Referent');
+  await popup.getByRole('button', { name: 'Mjesto' }).click();
+  await expect(titles.first()).toHaveText('Informatički tehničar');
+
+  await popup.getByRole('searchbox').fill('cakovec');
+  await expect(titles).toHaveText(['Informatički tehničar']);
+  await popup.getByRole('searchbox').fill('pilot');
+  await expect(popup.getByText('Nema natječaja za „pilot”')).toBeVisible();
+});
+
+test('jobs that look the same show their department', async ({
+  server,
+  openPopup,
+  runBackgroundCheck
+}) => {
+  server.serve([
+    CLERK,
+    {
+      ...CLERK,
+      SifraNatjecaja: '1/N/26/9',
+      UstrojstvenaJedinicaNaziv: 'Arhiv'
+    },
+    TECHNICIAN
+  ]);
+  await runBackgroundCheck();
+  const popup = await openPopup();
+
+  await expect(popup.getByText('Rijeci, Pisarnica, SSS')).toHaveCount(1);
+  await expect(popup.getByText('Rijeci, Arhiv, SSS')).toHaveCount(1);
+  await expect(popup.getByText('Rijeci, SSS')).toHaveCount(1);
+});
+
+test('a saved job stays after it leaves the open list', async ({
+  server,
+  openPopup,
+  runBackgroundCheck
+}) => {
+  const popup = await openPopup();
+
+  await popup.getByRole('button', { name: 'Spremi: Referent' }).click();
+  await expect(popup.locator('.saved .job')).toContainText('još 12 dana');
+  await expect(popup.locator('.job')).toHaveCount(3);
+
+  server.serve([INSPECTOR, TECHNICIAN]);
+  await runBackgroundCheck();
+  await popup.reload();
+  await expect(popup.locator('.saved .job')).toContainText('više nije otvoren');
+
+  await popup.getByRole('button', { name: 'Spremi: Referent' }).click();
+  await expect(popup.locator('.saved')).toHaveCount(0);
+});
+
+test('a saved job shows its reminder when notifications are on', async ({
+  openPopup,
+  setPreferences
+}) => {
+  await setPreferences({ towns: ['Čakovec'], notify: true });
+  const popup = await openPopup();
+
+  await popup.getByRole('button', { name: 'Spremi: Referent' }).click();
+
+  await expect(popup.locator('.saved .job')).toContainText(
+    `podsjetnik ${formatDay(addDays(getToday(), 9), 'hr')}`
+  );
+});
+
+test('a failed refresh keeps the old list', async ({
+  server,
+  extension,
+  openPopup
+}) => {
+  const popup = await openPopup();
+  await expect(popup.getByRole('listitem')).toHaveCount(3);
+
+  server.failWith(404);
+  await extension.serviceWorker.evaluate(async () => {
+    const { job_cache: cache } = await chrome.storage.local.get<{
+      job_cache: object;
+    }>('job_cache');
+
+    await chrome.storage.local.set({ job_cache: { ...cache, fetchedAt: 1 } });
+  });
+  await popup.reload();
+
+  await expect(popup.getByRole('status')).toContainText(
+    'Osvježavanje nije uspjelo.'
+  );
+  await expect(popup.getByRole('listitem')).toHaveCount(3);
+});
+
+test('a failed first load can be retried', async ({
+  server,
+  extension,
+  openPopup
+}) => {
+  server.failWith(404);
+  await extension.serviceWorker.evaluate(() => chrome.storage.local.clear());
+  const popup = await openPopup();
+  await expect(popup.getByRole('alert')).toContainText(
+    'Natječaji trenutačno nisu dostupni'
+  );
+
+  server.failWith(undefined);
+  server.serve([createRecord({ SifraNatjecaja: '1/N/26/5' })]);
+  await popup.getByRole('button', { name: 'Pokušaj ponovno' }).click();
+
+  await expect(popup.getByRole('listitem')).toHaveCount(1);
+});
+
+test('a holiday week without any open job explains itself', async ({
+  server,
+  extension,
+  openPopup
+}) => {
+  server.serve([]);
+  await extension.serviceWorker.evaluate(() => chrome.storage.local.clear());
+  const popup = await openPopup();
+
+  await expect(
+    popup.getByText('Trenutačno nema otvorenih natječaja.')
+  ).toBeVisible();
+  await expect(popup.getByRole('searchbox')).toHaveCount(0);
+});
+
+test('the settings button works in the toolbar popup', async ({
+  extension
+}) => {
+  const { context, serviceWorker, url } = extension;
+  const session = await context.newCDPSession(await context.newPage());
+  const runInPopup = (expression: string) =>
+    evaluateInTarget<string>(session, '/popup.html', expression);
+
+  await serviceWorker.evaluate(() => chrome.action.openPopup());
+  await expect
+    .poll(() => runInPopup(`String(document.querySelectorAll('.job').length)`))
+    .toBe('3');
+  await runInPopup(`document.querySelector('.set-up').click()`);
+
+  await expect
+    .poll(() => context.pages().map(page => page.url()))
+    .toContain(`${url}/options.html`);
+});
+
+test('pay follows the official base and the trainee rule', async ({
+  server,
+  extension,
+  openPopup
+}) => {
+  const openWithBase = async (payBase: string) => {
+    server.setPayBase(payBase);
+    await extension.serviceWorker.evaluate(async () => {
+      const { job_cache: cache } = await chrome.storage.local.get<{
+        job_cache: object;
+      }>('job_cache');
+
+      await chrome.storage.local.set({ job_cache: { ...cache, fetchedAt: 1 } });
+    });
+
+    return openPopup();
+  };
+
+  await openPopup();
+  server.serve([
+    { ...INSPECTOR, Koeficijent: 2 },
+    { ...CLERK, Koeficijent: 2, JeVjezbenik: true }
+  ]);
+
+  const popup = await openWithBase('1,100');
+  await expect(popup.locator('.pay')).toHaveText(['2.200 €', '1.980 €']);
+
+  const popupAfterStrangeBase = await openWithBase('1.100,00');
+  await expect(popupAfterStrangeBase.locator('.pay')).toHaveText([
+    '2.200 €',
+    '1.980 €'
+  ]);
+});
+
+test('a part-time job shows its hours and half of the pay', async ({
+  server,
+  openPopup,
+  runBackgroundCheck
+}) => {
+  server.serve([
+    { ...INSPECTOR, Koeficijent: 2, VrstaRadnogOdnosa: 'Određeno', hours: 4 },
+    { ...CLERK, Koeficijent: 1.5, VrstaRadnogOdnosa: 'Određeno' }
+  ]);
+  await runBackgroundCheck();
+  const popup = await openPopup();
+  const jobs = popup.locator('.job');
+
+  await expect(popup.locator('.pay')).toHaveText(['1.553 €', '1.035 €']);
+  await expect(jobs.first()).toContainText('SSS, na određeno, do');
+  await expect(jobs.last()).toContainText(
+    'VSS, na određeno, nepuno radno vrijeme (4 h), do'
+  );
+});

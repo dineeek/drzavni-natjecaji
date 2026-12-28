@@ -10,7 +10,8 @@
     "lint": "prettier --check \"{src,e2e}/**/*.{ts,tsx,css}\" \"*.{ts,mjs}\" && eslint .",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "test": "vitest run",
-    "test:live": "npm run build && playwright test",
+    "test:e2e": "VITE_SELEKCIJA_URL=http://localhost:4320 vite build --mode e2e --outDir dist-e2e && playwright test --project e2e",
+    "test:live": "npm run build && playwright test --project live",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

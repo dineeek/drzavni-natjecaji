@@ -1,19 +1,37 @@
 import { type FormEvent, useId, useState } from 'react';
 import { localize } from '../utils/localize';
+import { toPlainText } from '../utils/plain-text';
 
 interface IListFieldProps {
   label: string;
   hint: string;
+  placeholder: string;
   items: string[];
-  suggestions?: string[];
+  suggestions: string[];
+  countJobs?: (item: string) => number;
   onChange: (items: string[]) => void;
 }
+
+const addItems = (items: string[], text: string): string[] =>
+  text
+    .split(',')
+    .map(item => item.trim())
+    .filter(toPlainText)
+    .reduce(
+      (list, item) =>
+        list.some(other => toPlainText(other) === toPlainText(item))
+          ? list
+          : [...list, item],
+      items
+    );
 
 export function ListField({
   label,
   hint,
+  placeholder,
   items,
-  suggestions = [],
+  suggestions,
+  countJobs,
   onChange
 }: IListFieldProps) {
   const [text, setText] = useState('');
@@ -22,13 +40,10 @@ export function ListField({
   const onSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
 
-    const newItem = text.trim();
-    const isListed = items.some(
-      item => item.toLowerCase() === newItem.toLowerCase()
-    );
+    const newItems = addItems(items, text);
 
-    if (/[\p{L}\d]/u.test(newItem) && !isListed) {
-      onChange([...items, newItem]);
+    if (newItems.length > items.length) {
+      onChange(newItems);
     }
 
     setText('');
@@ -45,6 +60,7 @@ export function ListField({
           id={id}
           type="text"
           autoComplete="off"
+          placeholder={placeholder}
           list={`${id}-suggestions`}
           aria-describedby={`${id}-hint`}
           value={text}
@@ -58,10 +74,11 @@ export function ListField({
         <button type="submit">{localize('buttonAdd')}</button>
       </div>
       {items.length > 0 && (
-        <ul className="items" aria-label={label}>
+        <ul className="items">
           {items.map(item => (
             <li key={item}>
               {item}
+              {countJobs && <span className="count"> {countJobs(item)}</span>}
               <button
                 type="button"
                 aria-label={localize('buttonRemove', item)}

@@ -24,12 +24,38 @@ describe('fetchOpenJobs', () => {
     ]);
   });
 
-  it('should return the parsed jobs', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(openJobs));
-    const jobs = await fetchOpenJobs();
+  it('should read the working hours of a fixed-term job only once', async () => {
+    const [record] = openJobs.Records;
+    const fixedTermList = {
+      Records: [{ ...record, VrstaRadnogOdnosa: 'Određeno' }]
+    };
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async (_url, init) =>
+        Response.json(
+          init?.method === 'POST'
+            ? { Osnovica: '1,035', BrojRadnihSati: 4 }
+            : fixedTermList
+        )
+      );
+    const { jobs } = await fetchOpenJobs();
+    const requestCount = fetchSpy.mock.calls.length;
+    const { jobs: laterJobs } = await fetchOpenJobs(jobs);
+
+    expect(jobs[0].workingHours).toBe(4);
+    expect(laterJobs[0].workingHours).toBe(4);
+    expect(fetchSpy.mock.calls.length - requestCount).toBe(2);
+  });
+
+  it('should return the parsed jobs with the official pay base', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(Response.json(openJobs))
+      .mockResolvedValueOnce(Response.json({ Osnovica: '1,050' }));
+    const { jobs, payBase } = await fetchOpenJobs();
 
     expect(jobs.map(job => job.code)).toEqual(
       openJobs.Records.map(record => record.SifraNatjecaja)
     );
+    expect(payBase).toBe(1050);
   });
 });

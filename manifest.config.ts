@@ -1,31 +1,51 @@
 import { defineManifest } from '@crxjs/vite-plugin';
+import { loadEnv } from 'vite';
 import packageJson from './package.json' with { type: 'json' };
 import { SELEKCIJA_URL } from './src/meta/selekcija-url.ts';
 
 export const MIN_CHROME_VERSION = 111;
 
-export default defineManifest({
-  manifest_version: 3,
-  version: packageJson.version,
-  name: '__MSG_extensionName__',
-  description: '__MSG_extensionDescription__',
-  default_locale: 'hr',
-  minimum_chrome_version: String(MIN_CHROME_VERSION),
+const NOTIFICATIONS = ['notifications'];
+const ICONS = {
+  16: 'icons/icon16.png',
+  32: 'icons/icon32.png',
+  48: 'icons/icon48.png',
+  128: 'icons/icon128.png'
+};
 
-  permissions: ['storage', 'alarms'],
-  host_permissions: [`${SELEKCIJA_URL}/*`],
+export default defineManifest(({ mode }) => {
+  const isE2e = mode === 'e2e';
+  const apiOrigin =
+    loadEnv(mode, process.cwd()).VITE_SELEKCIJA_URL || SELEKCIJA_URL;
 
-  background: {
-    service_worker: 'src/background/service-worker.ts',
-    type: 'module'
-  },
+  return {
+    manifest_version: 3,
+    version: packageJson.version,
+    name: '__MSG_extensionName__',
+    description: '__MSG_extensionDescription__',
+    default_locale: 'hr',
+    minimum_chrome_version: String(MIN_CHROME_VERSION),
 
-  options_ui: {
-    page: 'options.html'
-  },
+    permissions: ['storage', 'alarms', ...(isE2e ? NOTIFICATIONS : [])],
+    optional_permissions: isE2e ? [] : NOTIFICATIONS,
+    host_permissions: [`${apiOrigin}/*`],
 
-  action: {
-    default_popup: 'popup.html',
-    default_title: '__MSG_extensionName__'
-  }
+    background: {
+      service_worker: 'src/background/service-worker.ts',
+      type: 'module'
+    },
+
+    options_ui: {
+      page: 'options.html',
+      open_in_tab: true
+    },
+
+    action: {
+      default_icon: ICONS,
+      default_popup: 'popup.html',
+      default_title: '__MSG_extensionName__'
+    },
+
+    icons: ICONS
+  };
 });

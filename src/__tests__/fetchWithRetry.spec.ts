@@ -32,7 +32,7 @@ describe('fetchWithRetry', () => {
     vi.spyOn(globalThis, 'fetch')
       .mockRejectedValueOnce(new Error('Network error'))
       .mockResolvedValueOnce(mockResponse);
-    const result = await settle(fetchWithRetry('https://example.com', 2));
+    const result = await settle(fetchWithRetry('https://example.com', {}, 2));
 
     expect(result).toBe(mockResponse);
     expect(fetch).toHaveBeenCalledTimes(2);
@@ -43,7 +43,7 @@ describe('fetchWithRetry', () => {
     vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response('error', { status: 500 }))
       .mockResolvedValueOnce(okResponse);
-    const result = await settle(fetchWithRetry('https://example.com', 2));
+    const result = await settle(fetchWithRetry('https://example.com', {}, 2));
 
     expect(result).toBe(okResponse);
     expect(fetch).toHaveBeenCalledTimes(2);
@@ -51,7 +51,7 @@ describe('fetchWithRetry', () => {
 
   it('should throw after exhausting all retries on network error', async () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network error'));
-    const result = await settle(fetchWithRetry('https://example.com', 1));
+    const result = await settle(fetchWithRetry('https://example.com', {}, 1));
 
     expect(result).toEqual(new Error('Network error'));
     expect(fetch).toHaveBeenCalledTimes(2);
@@ -61,7 +61,7 @@ describe('fetchWithRetry', () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(
       async () => new Response('error', { status: 503 })
     );
-    const result = await settle(fetchWithRetry('https://example.com', 1));
+    const result = await settle(fetchWithRetry('https://example.com', {}, 1));
 
     expect(result).toBeInstanceOf(HttpStatusError);
     expect((result as HttpStatusError).status).toBe(503);

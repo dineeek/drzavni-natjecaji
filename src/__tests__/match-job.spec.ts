@@ -6,9 +6,12 @@ import { isMatch } from '../utils/match-job';
 const createJob = (changes: Partial<IJob> = {}): IJob => ({
   code: '1/N/26/1',
   title: 'informatički savjetnik',
-  employer: 'DRŽAVNI INSPEKTORAT',
+  employer: 'Državni inspektorat',
+  department: 'Odjel za informatiku',
   town: 'Rijeka',
   educationLevels: ['master'],
+  payCoefficient: 2.05,
+  isFixedTerm: false,
   deadline: '2027-01-02',
   url: 'https://selekcija.gov.hr',
   ...changes
@@ -20,6 +23,7 @@ const createPreferences = (
   towns: [],
   educationLevels: [],
   keywords: [],
+  notify: false,
   ...changes
 });
 

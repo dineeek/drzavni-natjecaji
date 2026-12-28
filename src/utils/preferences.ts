@@ -1,11 +1,12 @@
 import type { IPreferences } from '../models/preferences.model';
 
-const PREFERENCES_KEY = 'preferences';
+export const PREFERENCES_KEY = 'preferences';
 
 export const EMPTY_PREFERENCES: IPreferences = {
   towns: [],
   educationLevels: [],
-  keywords: []
+  keywords: [],
+  notify: false
 };
 
 export async function loadPreferences(): Promise<IPreferences> {
@@ -13,7 +14,7 @@ export async function loadPreferences(): Promise<IPreferences> {
     [PREFERENCES_KEY]?: IPreferences;
   }>(PREFERENCES_KEY);
 
-  return stored[PREFERENCES_KEY] ?? EMPTY_PREFERENCES;
+  return { ...EMPTY_PREFERENCES, ...stored[PREFERENCES_KEY] };
 }
 
 export async function savePreferences(

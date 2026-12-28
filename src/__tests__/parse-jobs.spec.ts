@@ -12,9 +12,11 @@ describe('parseJobs', () => {
 
     expect(parseJobs(openJobs)[0]).toMatchObject({
       code: record.SifraNatjecaja,
-      title: record.RadnoMjestoNaziv,
-      employer: record.DrzavnoTijeloNaziv,
-      town: record.MjestoRada,
+      title: 'Suradnik - vježbenik/ica',
+      employer: 'Ministarstvo obrane',
+      department: record.UstrojstvenaJedinicaNaziv,
+      town: 'Zagreb',
+      payCoefficient: record.Koeficijent * 0.9,
       deadline: '2027-01-02'
     });
   });
@@ -28,6 +30,44 @@ describe('parseJobs', () => {
     expect(job.url).toBe(
       'https://selekcija.gov.hr/natjecaji/objavljeni-natjecaji/47053-N-26-3715'
     );
+  });
+
+  it('should give a trainee 90 percent of the job coefficient', () => {
+    const [record] = openJobs.Records;
+    const [trainee, clerk] = parseJobs({
+      Records: [
+        { ...record, Koeficijent: 1.8, JeVjezbenik: true },
+        { ...record, Koeficijent: 1.8, JeVjezbenik: false }
+      ]
+    });
+
+    expect(trainee.payCoefficient).toBeCloseTo(1.62);
+    expect(clerk.payCoefficient).toBe(1.8);
+  });
+
+  it.each([
+    [4, 1],
+    [20, 1],
+    [null, 2],
+    [undefined, 2]
+  ])('should give %s working hours a coefficient of %d', (hours, expected) => {
+    const [, record] = openJobs.Records;
+    const [job] = parseJobs(
+      { Records: [{ ...record, Koeficijent: 2 }] },
+      new Map([[record.SifraNatjecaja, hours]])
+    );
+
+    expect(job.payCoefficient).toBe(expected);
+    expect(job.workingHours).toBe(hours);
+  });
+
+  it('should not shout a title written in capitals', () => {
+    const [record] = openJobs.Records;
+    const [job] = parseJobs({
+      Records: [{ ...record, RadnoMjestoNaziv: 'SUDAČKI VJEŽBENIK' }]
+    });
+
+    expect(job.title).toBe('Sudački vježbenik');
   });
 
   it('should trim the town', () => {

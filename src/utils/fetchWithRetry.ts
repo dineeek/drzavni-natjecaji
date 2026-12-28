@@ -19,11 +19,13 @@ const isRetryable = (error: unknown): boolean =>
 
 export async function fetchWithRetry(
   url: string,
+  init: RequestInit = {},
   retries = DEFAULT_RETRIES
 ): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     try {
       const response = await fetch(url, {
+        ...init,
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       });
 

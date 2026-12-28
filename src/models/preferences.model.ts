@@ -12,4 +12,5 @@ export interface IPreferences {
   towns: string[];
   educationLevels: EducationLevel[];
   keywords: string[];
+  notify: boolean;
 }
