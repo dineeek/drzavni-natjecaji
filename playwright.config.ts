@@ -12,9 +12,10 @@ export default defineConfig({
   projects: [
     {
       name: 'e2e',
-      testIgnore: 'live.spec.ts',
+      testIgnore: ['live.spec.ts', 'screenshots.spec.ts'],
       outputDir: 'test-results/e2e'
     },
+    { name: 'screenshots', testMatch: 'screenshots.spec.ts' },
     {
       name: 'live',
       testMatch: 'live.spec.ts',

@@ -1,58 +1,113 @@
-# Državni natječaji
+<p align="center">
+  <img src="public/icons/icon128.png" width="96" height="96" alt="">
+</p>
 
-Unofficial Chrome extension that lists open civil service jobs in Croatia. It
-reads them from [selekcija.gov.hr](https://selekcija.gov.hr) and has no
-connection to the ministry that runs the site.
+<h1 align="center">Državni natječaji</h1>
 
-The extension is in development and isn't in the Chrome Web Store yet.
+<p align="center">Croatian civil service jobs, with the ones that fit you on top.</p>
+
+<p align="center">
+  <a href="https://github.com/dineeek/drzavni-natjecaji/actions/workflows/lint-test-build.yml"><img src="https://github.com/dineeek/drzavni-natjecaji/actions/workflows/lint-test-build.yml/badge.svg?branch=main" alt="lint:test:build"></a>
+  <img src="https://img.shields.io/github/license/dineeek/drzavni-natjecaji" alt="MIT license">
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript 6">
+  <img src="https://img.shields.io/badge/Manifest-V3-1f6feb" alt="Manifest V3">
+</p>
+
+![Državni natječaji: a popup with five matching jobs, their places and pay](assets/social-preview.png)
+
+Croatia publishes its civil service jobs on
+[selekcija.gov.hr](https://selekcija.gov.hr), mostly on Friday afternoons and
+often more than a hundred at once. Each one takes applications for 15 days. This
+Chrome extension checks the list for you, puts the jobs that fit at the top and
+shows the pay in euros.
+
+It is unofficial and has no connection to the ministry that runs the site.
 
 ## Features
 
-- Jobs that fit your places, education and title keywords come first, with a
-  toolbar badge for new ones
-- Gross pay estimated from the job coefficient
-- Search, and sorting by place or pay
-- Saved jobs stay in the popup after the site closes or cancels them
-- Optional notifications for new matches, and for saved jobs three days before
-  the deadline and on the last day
-- Croatian and English, light and dark theme
+| Your jobs first | Saved jobs | Settings |
+|-|-|-|
+| ![Matching jobs in dark mode](assets/screenshots/popup-dark.png) | ![Saved jobs with a reminder date](assets/screenshots/saved.png) | ![Settings with the number of open jobs per word](assets/screenshots/settings-light.png) |
 
-## Data source
+- **Matches on top.** Set a job, a place and an education level. The toolbar
+  badge counts the new ones.
+- **Words the way people say them.** "informatika" finds "Informatički
+  savjetnik", with or without accents.
+- **Pay next to each job**, for trainees and part-time work too.
+- **Saved jobs** stay in the popup after the site closes or cancels them.
+- **Optional notifications** for new matches, and for saved jobs three days
+  before the deadline and on the last day.
+- Search, sorting by place or pay, light and dark theme, Croatian and English.
 
-The jobs come from the JSON API behind the public list on selekcija.gov.hr. It
-needs no login. The API is undocumented, so it can change without notice.
-`src/utils/fetch-jobs.ts` holds the request.
+## How the pay is calculated
 
-- New jobs appear on Fridays, usually between 14:00 and 16:00, and stay open for
-  15 days.
-- `ZupanijaNaziv` is unreliable: 20 of 67 recent jobs in Rijeka say Grad Zagreb.
-  Filter by `MjestoRada`.
+The site publishes a coefficient for each job and one pay base for the civil
+service. The extension reads both.
+
+| Job | Gross pay |
+|-|-|
+| Full-time | coefficient × base |
+| Trainee (*vježbenik*) | 90% of that, as the job notices say |
+| Part-time, 4 of 8 hours | half of that |
+
+The seniority bonus is not included. A base outside 900 to 3,000 euros is
+treated as a mistake, and the last good one stays in use.
+
+## Is the data right?
+
+`npm run test:live` opens the built extension, reads each row of the popup and
+compares it with the official details of the same job: place, deadline, contract
+type and pay. On December 28, 2026, all 136 open jobs matched.
+
+## Permissions and privacy
+
+The extension has no server, no analytics and no ads. Your settings stay in your
+browser and your Chrome sync. See the [privacy policy](PRIVACY_POLICY.md).
+
+| Permission | Why |
+|-|-|
+| `storage` | Keeps the last job list, your settings and your saved jobs |
+| `alarms` | Checks for new jobs every three hours |
+| `https://selekcija.gov.hr/*` | Reads the jobs. The extension asks for no other site |
+| `notifications` | Optional. Chrome asks when you switch notifications on |
 
 ## Development
 
-```bash
-npm install        # install dependencies
-npm run dev        # start dev server
-npm run check      # lint, typecheck, unit tests and build
-npm run test:e2e   # run the built extension in Chromium against a local stand-in
-npm run test:live  # run the built extension in Chromium against selekcija.gov.hr
-```
+React 19, TypeScript 6 and Vite 8 with `@crxjs/vite-plugin`. Node comes from
+`.nvmrc`.
 
-Node comes from `.nvmrc`. Run `npx playwright install chromium` once before
-`npm run test:e2e`.
+```bash
+npm install
+npx playwright install chromium  # once, for the browser tests
+npm run dev                      # dev server
+npm run check                    # lint, typecheck, unit tests and build
+npm run test:e2e                 # built extension against a local stand-in server
+npm run test:live                # built extension against selekcija.gov.hr
+npm run screenshots              # README and Chrome Web Store images
+```
 
 To try it by hand, run `npm run build` and load `dist/` as an unpacked extension
 in `chrome://extensions`.
 
-## Permissions
+### Where the data comes from
 
-- `storage` keeps the last fetched job list on your device and your settings in
-  Chrome sync.
-- `notifications` is optional. Chrome asks for it when you switch on
-  notifications in the settings.
-- `alarms` runs the background check every three hours.
-- Access to `https://selekcija.gov.hr/*` reads the jobs. The extension asks for
-  no other site.
+The jobs come from the JSON API behind the public list on selekcija.gov.hr. It
+needs no login. It is undocumented and can change without notice, and
+`src/utils/fetch-jobs.ts` is the place to look when it does.
+
+- `ZupanijaNaziv` is unreliable: 20 of 67 recent jobs in Rijeka say Grad Zagreb.
+  Filter by `MjestoRada`.
+- Working hours are only in the job details. The extension reads the details of
+  fixed-term jobs, once per job, because part-time work shows up only there.
+
+### Release
+
+1. Set the version in `package.json`. The manifest takes it from there.
+2. Add the changes to `CHANGELOG.md`.
+3. Run `npm run check`, `npm run test:e2e` and `npm run test:live`.
+4. Zip the contents of `dist/` and upload the zip in the Chrome Web Store
+   dashboard. The texts and images for the listing are in
+   [docs/chrome-web-store.md](docs/chrome-web-store.md).
 
 ## License
 

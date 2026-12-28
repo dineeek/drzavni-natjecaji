@@ -7,6 +7,7 @@ export const BUILD_PORT = 4320;
 interface IRecordChanges {
   SifraNatjecaja: string;
   RadnoMjestoNaziv?: string;
+  DrzavnoTijeloNaziv?: string;
   UstrojstvenaJedinicaNaziv?: string;
   MjestoRada?: string;
   StrucnaSprema?: string;

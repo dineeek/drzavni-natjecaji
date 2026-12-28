@@ -6,7 +6,7 @@
     "message": "Državni natječaji"
   },
   "extensionDescription": {
-    "message": "Unofficial list of open civil service jobs in Croatia"
+    "message": "Unofficial extension that picks out Croatian civil service jobs for you: job, place, pay and deadlines."
   },
   "labelDeadline": {
     "message": "until $DATE$",

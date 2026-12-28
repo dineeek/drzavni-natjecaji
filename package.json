@@ -1,6 +1,7 @@
 {
   "name": "drzavni-natjecaji",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Chrome extension that picks out Croatian civil service jobs for you",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +11,10 @@
     "lint": "prettier --check \"{src,e2e}/**/*.{ts,tsx,css}\" \"*.{ts,mjs}\" && eslint .",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "test": "vitest run",
-    "test:e2e": "VITE_SELEKCIJA_URL=http://localhost:4320 vite build --mode e2e --outDir dist-e2e && playwright test --project e2e",
+    "build:e2e": "VITE_SELEKCIJA_URL=http://localhost:4320 vite build --mode e2e --outDir dist-e2e",
+    "test:e2e": "npm run build:e2e && playwright test --project e2e",
     "test:live": "npm run build && playwright test --project live",
+    "screenshots": "npm run build:e2e && playwright test --project screenshots",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

@@ -57,10 +57,14 @@ export const test = base.extend<IFixtures>({
     { auto: true }
   ],
 
-  extension: async ({}, use, { parallelIndex }) => {
-    const extension = await openExtension('dist-e2e', [
-      `--host-rules=MAP localhost:${BUILD_PORT} 127.0.0.1:${getWorkerPort(parallelIndex)}`
-    ]);
+  extension: async ({ deviceScaleFactor }, use, { parallelIndex }) => {
+    const extension = await openExtension(
+      'dist-e2e',
+      [
+        `--host-rules=MAP localhost:${BUILD_PORT} 127.0.0.1:${getWorkerPort(parallelIndex)}`
+      ],
+      deviceScaleFactor
+    );
 
     await base.expect
       .poll(() => readLastFetchTime(extension))

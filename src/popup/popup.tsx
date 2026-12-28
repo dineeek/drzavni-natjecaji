@@ -121,7 +121,7 @@ function Popup() {
         </section>
       )}
       {openJobs.length ? (
-        <section>
+        <section className="others">
           <h2>
             {localizeCount(
               matches.length || savedJobs.length ? 'otherJobs' : 'openJobs',

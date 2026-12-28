@@ -9,13 +9,15 @@ export interface IExtension {
 
 export async function openExtension(
   directory: string,
-  extraArgs: string[] = []
+  extraArgs: string[] = [],
+  deviceScaleFactor = 1
 ): Promise<IExtension> {
   const extensionDirectory = resolve(import.meta.dirname, '..', directory);
   const context = await chromium.launchPersistentContext('', {
     channel: 'chromium',
     locale: 'hr-HR',
     viewport: { width: 540, height: 600 },
+    deviceScaleFactor,
     args: [
       '--lang=hr',
       `--disable-extensions-except=${extensionDirectory}`,
