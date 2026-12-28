@@ -1,9 +1,11 @@
+import { getToday } from './dates';
 import { loadJobCache } from './job-cache';
 import { isMatch } from './match-job';
 import { loadPreferences } from './preferences';
 import { loadSeenCodes } from './seen-jobs';
 
-const BADGE_COLOR = '#b3261e';
+const NEW_COLOR = '#b3261e';
+const SEEN_COLOR = '#5e5e59';
 
 export async function updateBadge(): Promise<void> {
   const [cache, preferences, seenCodes] = await Promise.all([
@@ -11,12 +13,17 @@ export async function updateBadge(): Promise<void> {
     loadPreferences(),
     loadSeenCodes()
   ]);
-  const newMatches = (cache?.jobs ?? []).filter(
-    job => isMatch(job, preferences) && !seenCodes.includes(job.code)
+  const today = getToday();
+  const matches = (cache?.jobs ?? []).filter(
+    job => job.deadline >= today && isMatch(job, preferences)
   );
+  const hasNewMatch = matches.some(job => !seenCodes.includes(job.code));
 
-  await chrome.action.setBadgeBackgroundColor({ color: BADGE_COLOR });
+  await chrome.action.setBadgeTextColor({ color: '#ffffff' });
+  await chrome.action.setBadgeBackgroundColor({
+    color: hasNewMatch ? NEW_COLOR : SEEN_COLOR
+  });
   await chrome.action.setBadgeText({
-    text: newMatches.length ? String(newMatches.length) : ''
+    text: matches.length ? String(matches.length) : ''
   });
 }

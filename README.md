@@ -29,8 +29,8 @@ It is unofficial and has no connection to the ministry that runs the site.
 |-|-|-|
 | ![Matching jobs in dark mode](assets/screenshots/popup-dark.png) | ![Saved jobs with a reminder date](assets/screenshots/saved.png) | ![Settings with the number of open jobs per word](assets/screenshots/settings-light.png) |
 
-- **Matches on top.** Set a job, a place and an education level. The toolbar
-  badge counts the new ones.
+- **Matches on top.** Set a job, a place and an education level. The number
+  on the toolbar icon shows how many fit, in red when there are new ones.
 - **Words the way people say them.** "informatika" finds "Informatički
   savjetnik", with or without accents.
 - **Pay next to each job**, for trainees and part-time work too.

@@ -10,5 +10,6 @@ First version.
   part-time work
 - Search that understands word forms, and sorting by place or pay
 - Saved jobs, which stay after the site closes or cancels them
-- Check every three hours, a badge for new jobs and optional notifications
+- Check every three hours, a badge with the number of your jobs that turns red for
+  new ones, and optional notifications
 - Croatian and English, light and dark theme

@@ -18,6 +18,8 @@ async function scheduleRefresh(): Promise<void> {
 
 async function refreshInBackground(): Promise<void> {
   try {
+    await updateBadge();
+
     const previousCache = await loadJobCache();
     const { jobs } = await refreshJobs();
 

@@ -18,7 +18,7 @@ The title and the summary come from the extension itself.
 ```text
 Natječaji za državnu službu izlaze uglavnom petkom, često više od sto odjednom, a prijava traje 15 dana. Ovo proširenje prati ih umjesto Vas.
 
-Upišite posao, mjesto i stručnu spremu. Natječaji koji Vam odgovaraju uvijek su na vrhu, a broj na ikoni pokazuje koliko je novih.
+Upišite posao, mjesto i stručnu spremu. Natječaji koji Vam odgovaraju uvijek su na vrhu, a broj na ikoni pokazuje koliko ih je. Crven je kad ima novih.
 
 Što dobivate:
 • bruto plaću u eurima uz svaki natječaj
@@ -41,7 +41,7 @@ Ovo je neslužbeno proširenje. Nije povezano s ministarstvom koje vodi stranicu
 ```text
 Croatian civil service jobs come out mostly on Fridays, often more than a hundred at once, and each one takes applications for 15 days. This extension checks them for you.
 
-Enter a job, a place and an education level. The jobs that fit are always on top, and the number on the icon shows how many are new.
+Enter a job, a place and an education level. The jobs that fit are always on top, and the number on the icon shows how many there are. It is red when there are new ones.
 
 What you get:
 • gross pay in euros next to each job

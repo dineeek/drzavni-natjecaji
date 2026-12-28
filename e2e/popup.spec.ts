@@ -1,9 +1,19 @@
+import type { Worker } from '@playwright/test';
 import { addDays, formatDay, getToday } from '../src/utils/dates.ts';
 import { evaluateInTarget } from './cdp-target.ts';
 import { expect, RECORDS, test } from './fixtures.ts';
 import { createRecord } from './selekcija-server.ts';
 
 const [INSPECTOR, CLERK, TECHNICIAN] = RECORDS;
+
+const NEW_BADGE_COLOR = [179, 38, 30, 255];
+const SEEN_BADGE_COLOR = [94, 94, 89, 255];
+
+const readBadge = (serviceWorker: Worker) =>
+  serviceWorker.evaluate(async () => [
+    await chrome.action.getBadgeText({}),
+    await chrome.action.getBadgeBackgroundColor({})
+  ]);
 
 test('first opening leads to the settings where a place can be added', async ({
   extension,
@@ -39,11 +49,10 @@ test('matches come first and are new only once', async ({
   openPopup,
   setPreferences
 }) => {
-  const readBadge = () =>
-    extension.serviceWorker.evaluate(() => chrome.action.getBadgeText({}));
+  const badge = () => readBadge(extension.serviceWorker);
 
   await setPreferences({ towns: ['rijeka'] });
-  await expect.poll(readBadge).toBe('2');
+  await expect.poll(badge).toEqual(['2', NEW_BADGE_COLOR]);
   const popup = await openPopup();
   const match = popup.locator('.matches .job').first();
 
@@ -56,7 +65,7 @@ test('matches come first and are new only once', async ({
   await expect(popup.getByRole('heading', { level: 2 })).toHaveText(
     '1 ostali natječaj'
   );
-  await expect.poll(readBadge).toBe('');
+  await expect.poll(badge).toEqual(['2', SEEN_BADGE_COLOR]);
 
   await popup.reload();
 
@@ -283,4 +292,42 @@ test('a part-time job shows its hours and half of the pay', async ({
   await expect(jobs.last()).toContainText(
     'VSS, na određeno, nepuno radno vrijeme (4 h), do'
   );
+});
+
+test('the badge keeps its number when a setting finds jobs already seen', async ({
+  extension,
+  openPopup,
+  setPreferences
+}) => {
+  const badge = () => readBadge(extension.serviceWorker);
+
+  await setPreferences({ keywords: ['informatika'] });
+  await openPopup();
+  await setPreferences({ keywords: ['informa'] });
+  await expect.poll(badge).toEqual(['1', SEEN_BADGE_COLOR]);
+
+  await setPreferences({ keywords: ['pilot'] });
+  await expect.poll(async () => (await badge())[0]).toBe('');
+});
+
+test('the badge comes back when the site is down', async ({
+  server,
+  extension,
+  setPreferences
+}) => {
+  await setPreferences({ towns: ['Rijeka'] });
+  await expect
+    .poll(async () => (await readBadge(extension.serviceWorker))[0])
+    .toBe('2');
+  server.failWith(404);
+  await extension.serviceWorker.evaluate(async () => {
+    await chrome.action.setBadgeText({ text: '' });
+    await chrome.alarms.create('refresh-jobs', { when: Date.now() });
+  });
+
+  await expect
+    .poll(async () => (await readBadge(extension.serviceWorker))[0], {
+      timeout: 15_000
+    })
+    .toBe('2');
 });
