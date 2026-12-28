@@ -66,8 +66,8 @@ This is an unofficial extension. It has no connection to the ministry that runs 
 | Screenshot 1 | `assets/store/1-za-vas.png` | 1280x800 |
 | Screenshot 2 | `assets/store/2-placa.png` | 1280x800 |
 | Screenshot 3 | `assets/store/3-rokovi.png` | 1280x800 |
-| Screenshot 4 | `assets/store/4-postavke.png` | 1280x800 |
-| Screenshot 5 | `assets/store/5-tamni-nacin.png` | 1280x800 |
+| Screenshot 4 | `assets/store/4-ikona.png` | 1280x800 |
+| Screenshot 5 | `assets/store/5-rijeci.png` | 1280x800 |
 | Small promo tile | `assets/store/promo-small.png` | 440x280 |
 | Marquee promo tile | `assets/store/promo-marquee.png` | 1400x560 |
 

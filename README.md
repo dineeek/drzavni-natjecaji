@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Manifest-V3-1f6feb" alt="Manifest V3">
 </p>
 
-![Državni natječaji: a popup with five matching jobs, their places and pay](assets/social-preview.png)
+![Državni natječaji: a magnifier over the popup enlarges a matching job](assets/social-preview.png)
 
 Croatia publishes its civil service jobs on
 [selekcija.gov.hr](https://selekcija.gov.hr), mostly on Friday afternoons and
