@@ -3,6 +3,39 @@
 Copy each block into the field with the same name in the
 [developer dashboard](https://chrome.google.com/webstore/devconsole).
 
+## Status
+
+| | |
+|-|-|
+| Item ID | `ecgpbbgkegbikflfbhamkdcehnkbgnhf` |
+| Version 1.0.0 | submitted on December 28, 2026, waiting for review |
+| After approval | Google publishes it without another click |
+
+The store page of an item in review redirects to an address with `empty-title`
+in it. Once the page opens under its real name, the extension is live.
+
+## After the first approval
+
+1. In `README.md`, leave only the store link in the Install section.
+2. In the [v1.0.0 release](https://github.com/dineeek/drzavni-natjecaji/releases/tag/v1.0.0),
+   replace the "waiting for review" sentence with the store link.
+3. Update the status table above.
+
+If Google rejects the item, the reason is in the dashboard and in the email to
+the publisher. Fix it, raise the version and upload a new zip.
+
+## Next version
+
+1. Build and zip it as described in the README under Release.
+2. In the dashboard, open the item, then Package, and upload the new zip.
+3. Compare the listing with this file and replace the images that changed.
+4. Submit it for review. People keep the old version until Google approves the new
+   one.
+
+A new permission needs its own explanation under Privacy practices. Chrome can
+also switch the extension off until people accept a permission with a warning, so
+make a new one optional, as `notifications` is.
+
 ## Store listing
 
 - **Language:** Croatian first, then add English

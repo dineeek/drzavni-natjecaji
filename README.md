@@ -110,14 +110,32 @@ needs no login. It is undocumented and can change without notice, and
 - Working hours are only in the job details. The extension reads the details of
   fixed-term jobs, once per job, because part-time work shows up only there.
 
+### Testing notes
+
+- The browser tests expect Croatian. Chrome takes the language from the system,
+  so CI sets `LANGUAGE=hr`.
+- Open the popup from the toolbar icon in a test, as `e2e/cdp-target.ts` does. A
+  button can work in a tab with `popup.html` and still do nothing in the real
+  popup.
+- The list can be empty after a holiday Friday. `test:live` then has no rows to
+  compare, so run it again after the next batch.
+
 ### Release
 
 1. Set the version in `package.json`. The manifest takes it from there.
 2. Add the changes to `CHANGELOG.md`.
-3. Run `npm run check`, `npm run test:e2e` and `npm run test:live`.
-4. Zip the contents of `dist/` and upload the zip in the Chrome Web Store
-   dashboard. The texts and images for the listing are in
+3. Run `npm run check`, `npm run test:e2e` and `npm run test:live`. If the popup
+   looks different, run `npm run screenshots` too.
+4. Zip the contents of `dist/`, not the folder itself:
+
+   ```bash
+   npm run build && mkdir -p tmp
+   (cd dist && zip -qr ../tmp/drzavni-natjecaji-1.0.1.zip . -x '.*')
+   ```
+
+5. Upload the zip to the Chrome Web Store. The steps, texts and images are in
    [docs/chrome-web-store.md](docs/chrome-web-store.md).
+6. Publish a GitHub release with the tag `v1.0.1` and the same zip.
 
 ## License
 
