@@ -1,0 +1,125 @@
+@import '../styles/variables.css';
+
+main {
+  max-width: 480px;
+  padding: 24px 24px 16px;
+}
+
+h1 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.intro {
+  margin-top: 6px;
+}
+
+.field {
+  margin-top: 26px;
+  border: 0;
+}
+
+.field > label:not(.check),
+legend {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.hint {
+  margin-top: 2px;
+  color: var(--color-soft);
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid var(--color-field);
+  border-radius: 4px;
+  padding: 0 12px;
+  background: var(--color-bg);
+}
+
+.add-row button {
+  border: 0;
+  border-radius: 4px;
+  padding: 0 16px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-row button:hover {
+  background: color-mix(in srgb, var(--color-accent) 85%, var(--color-text));
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.items li {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  padding-left: 10px;
+  background: var(--color-tint);
+  overflow-wrap: anywhere;
+}
+
+.items button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.items button:hover {
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.items svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.hint + .check {
+  margin-top: 4px;
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-accent);
+}
+
+.status {
+  min-height: 1.45em;
+  margin-top: 18px;
+  color: var(--color-soft);
+}

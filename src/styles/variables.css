@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  --color-bg: #ffffff;
+  --color-text: #101a2e;
+  --color-soft: #55617a;
+  --color-line: #e1e6ee;
+  --color-field: #7c879c;
+  --color-accent: #1d4fae;
+  --color-on-accent: #ffffff;
+  --color-tint: #e9f0fd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #131a27;
+    --color-text: #eaeff8;
+    --color-soft: #a3b0c6;
+    --color-line: #2a3548;
+    --color-field: #71809b;
+    --color-accent: #9dbdff;
+    --color-on-accent: #131a27;
+    --color-tint: #1a2a4a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

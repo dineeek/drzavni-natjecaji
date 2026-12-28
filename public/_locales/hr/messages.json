@@ -1,0 +1,103 @@
+{
+  "locale": {
+    "message": "hr"
+  },
+  "extensionName": {
+    "message": "Državni natječaji"
+  },
+  "extensionDescription": {
+    "message": "Neslužbeni pregled otvorenih natječaja za državnu službu"
+  },
+  "labelDeadline": {
+    "message": "Rok za prijavu: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Učitavam natječaje."
+  },
+  "messageLoadError": {
+    "message": "Natječaji trenutno nisu dostupni. Pokušajte ponovno kasnije."
+  },
+  "labelMatches": {
+    "message": "Za vas: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelOtherJobs": {
+    "message": "Ostali natječaji: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageNoPreferences": {
+    "message": "Upišite mjesto, spremu ili ključnu riječ u postavkama pa će natječaji za vas biti na vrhu."
+  },
+  "labelSettings": {
+    "message": "Postavke"
+  },
+  "messageSettingsIntro": {
+    "message": "Natječaj je za vas ako odgovara svemu što ovdje postavite."
+  },
+  "labelTowns": {
+    "message": "Mjesto rada"
+  },
+  "hintTowns": {
+    "message": "Dodajte jedno ili više mjesta. Bez mjesta vrijedi cijela Hrvatska."
+  },
+  "labelEducation": {
+    "message": "Stručna sprema"
+  },
+  "hintEducation": {
+    "message": "Označite razine koje vas zanimaju. Bez oznake vrijede sve."
+  },
+  "educationPrimary": {
+    "message": "Osnovna škola (NKV)"
+  },
+  "educationVocational": {
+    "message": "Strukovna škola do tri godine (KV)"
+  },
+  "educationSecondary": {
+    "message": "Četverogodišnja srednja škola (SSS)"
+  },
+  "educationBachelor": {
+    "message": "Prijediplomski ili stručni studij (VŠS)"
+  },
+  "educationMaster": {
+    "message": "Diplomski studij (VSS)"
+  },
+  "labelKeywords": {
+    "message": "Riječi u nazivu radnog mjesta"
+  },
+  "hintKeywords": {
+    "message": "Dovoljan je dio riječi, npr. informati. Ako ih je više, dovoljno je da se podudara jedna."
+  },
+  "buttonAdd": {
+    "message": "Dodaj"
+  },
+  "buttonRemove": {
+    "message": "Ukloni: $ITEM$",
+    "placeholders": {
+      "item": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageSaved": {
+    "message": "Postavke su spremljene."
+  },
+  "messageSaveError": {
+    "message": "Spremanje nije uspjelo. Pokušajte ponovno."
+  },
+  "messageSettingsLoadError": {
+    "message": "Postavke se nisu učitale. Ponovno otvorite ovu stranicu."
+  }
+}

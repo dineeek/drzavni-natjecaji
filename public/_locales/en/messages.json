@@ -1,0 +1,103 @@
+{
+  "locale": {
+    "message": "en"
+  },
+  "extensionName": {
+    "message": "Državni natječaji"
+  },
+  "extensionDescription": {
+    "message": "Unofficial list of open civil service jobs in Croatia"
+  },
+  "labelDeadline": {
+    "message": "Apply by: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageLoading": {
+    "message": "Loading jobs."
+  },
+  "messageLoadError": {
+    "message": "Jobs are not available right now. Try again later."
+  },
+  "labelMatches": {
+    "message": "For you: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelOtherJobs": {
+    "message": "Other jobs: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageNoPreferences": {
+    "message": "Add a place, education level or keyword in the settings to see your jobs at the top."
+  },
+  "labelSettings": {
+    "message": "Settings"
+  },
+  "messageSettingsIntro": {
+    "message": "A job is for you when it fits everything you set here."
+  },
+  "labelTowns": {
+    "message": "Place of work"
+  },
+  "hintTowns": {
+    "message": "Add one or more places. With no place, all of Croatia counts."
+  },
+  "labelEducation": {
+    "message": "Education"
+  },
+  "hintEducation": {
+    "message": "Check the levels you want to see. With none checked, all levels count."
+  },
+  "educationPrimary": {
+    "message": "Primary school (NKV)"
+  },
+  "educationVocational": {
+    "message": "Vocational school, up to three years (KV)"
+  },
+  "educationSecondary": {
+    "message": "Four-year secondary school (SSS)"
+  },
+  "educationBachelor": {
+    "message": "Bachelor's or professional degree (VŠS)"
+  },
+  "educationMaster": {
+    "message": "Master's degree (VSS)"
+  },
+  "labelKeywords": {
+    "message": "Words in the job title"
+  },
+  "hintKeywords": {
+    "message": "Part of a word is enough, such as informati. With several words, one match is enough."
+  },
+  "buttonAdd": {
+    "message": "Add"
+  },
+  "buttonRemove": {
+    "message": "Remove: $ITEM$",
+    "placeholders": {
+      "item": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageSaved": {
+    "message": "Settings saved."
+  },
+  "messageSaveError": {
+    "message": "The settings weren't saved. Try again."
+  },
+  "messageSettingsLoadError": {
+    "message": "The settings didn't load. Open this page again."
+  }
+}

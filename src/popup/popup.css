@@ -1,0 +1,61 @@
+@import '../styles/variables.css';
+
+body {
+  width: 400px;
+}
+
+main > p,
+section {
+  padding: 16px 20px;
+}
+
+.matches {
+  background: var(--color-tint);
+}
+
+h1 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 15px;
+}
+
+li {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+}
+
+li p {
+  color: var(--color-soft);
+}
+
+.matches li p {
+  color: inherit;
+}
+
+footer {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--color-line);
+  padding: 10px 20px;
+  background: var(--color-bg);
+}
+
+footer button {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
