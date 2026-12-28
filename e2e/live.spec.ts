@@ -64,3 +64,67 @@ test('settings page renders', async () => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Postavke');
   await page.screenshot({ path: 'tmp/settings-live.png' });
 });
+
+test('every job in the popup matches its official details', async () => {
+  test.setTimeout(120_000);
+
+  const list = await (await fetch(buildOpenJobsUrl())).json();
+  const popup = await extension.context.newPage();
+  await popup.goto(`${extension.url}/popup.html`);
+  await expect(popup.locator('.job')).toHaveCount(list.Records.length);
+
+  const readOfficialRow = async (record: { ID: string }) => {
+    const response = await fetch(
+      new URL(
+        '../SkupiDetaljeObjavljenogNatjecaja/',
+        buildOpenJobsUrl().split('?')[0]
+      ),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ NatjecajID: record.ID })
+      }
+    );
+    const details = await response.json();
+    const [day, month] = details.RokZaPrijavu.split('.').map(Number);
+    const pay =
+      details.Koeficijent *
+      Number(details.Osnovica.replace(',', '')) *
+      (details.Vjezbenik ? 0.9 : 1) *
+      ((details.BrojRadnihSati ?? 8) / 8);
+
+    return [
+      details.Sifra.replaceAll('/', '-'),
+      details.MjestoRada.trim(),
+      `do ${day}. ${month}.`,
+      details.VrstaRadnogOdnosa === 'Određeno',
+      Math.round(pay)
+    ].join(' | ');
+  };
+  const officialRows: string[] = [];
+
+  for (let start = 0; start < list.Records.length; start += 5) {
+    officialRows.push(
+      ...(await Promise.all(
+        list.Records.slice(start, start + 5).map(readOfficialRow)
+      ))
+    );
+  }
+
+  const popupRows = await popup.locator('.job').evaluateAll(rows =>
+    rows.map(row => {
+      const readText = (selector: string) =>
+        row.querySelector(selector)?.textContent ?? '';
+
+      return [
+        row.querySelector('a')?.href.split('/').at(-1),
+        readText('.town'),
+        readText('.note'),
+        readText('.detail').includes('na određeno'),
+        Number(readText('.pay').replace(/\D/g, ''))
+      ].join(' | ');
+    })
+  );
+
+  expect(popupRows.sort()).toEqual(officialRows.sort());
+});
