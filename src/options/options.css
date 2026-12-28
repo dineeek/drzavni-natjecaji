@@ -145,11 +145,13 @@ legend {
   border-radius: 8px;
   padding: 12px 16px;
   background: var(--color-tint);
+  box-shadow: 0 0 0 16px var(--color-bg);
 }
 
 .results:empty {
   border: 0;
   padding: 0;
+  box-shadow: none;
 }
 
 .results strong {
