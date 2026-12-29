@@ -2,7 +2,7 @@ import type { IJobCache } from '../models/job.model';
 import { fetchOpenJobs } from './fetch-jobs';
 import { DEFAULT_PAY_BASE } from './pay';
 
-const JOB_CACHE_KEY = 'job_cache';
+export const JOB_CACHE_KEY = 'job_cache';
 const FRESH_FOR_MS = 15 * 60 * 1000;
 
 export async function loadJobCache(): Promise<IJobCache | undefined> {

@@ -1,12 +1,28 @@
 import { updateBadge } from '../utils/badge';
 import { getToday } from '../utils/dates';
-import { loadJobCache, refreshJobs } from '../utils/job-cache';
-import { isMatch } from '../utils/match-job';
-import { notifyNewMatches, notifyReminders } from '../utils/notifications';
+import { JOB_CACHE_KEY, loadJobCache, refreshJobs } from '../utils/job-cache';
+import { refreshJobStatuses } from '../utils/job-statuses';
+import { filterOpenJobs, isMatch } from '../utils/match-job';
+import {
+  notifyNewMatches,
+  notifyReminders,
+  notifyStatusChanges
+} from '../utils/notifications';
 import { loadPreferences, PREFERENCES_KEY } from '../utils/preferences';
+import { SEEN_CODES_KEY } from '../utils/seen-jobs';
 
 const REFRESH_ALARM = 'refresh-jobs';
 const REFRESH_PERIOD_MINUTES = 180;
+const BADGE_KEYS = [PREFERENCES_KEY, JOB_CACHE_KEY, SEEN_CODES_KEY];
+
+let lastBadgeUpdate = Promise.resolve();
+
+// Two updates at once can finish in the wrong order and leave the old number.
+function queueBadgeUpdate(): void {
+  lastBadgeUpdate = lastBadgeUpdate
+    .then(updateBadge)
+    .catch(error => console.warn('Badge update failed', error));
+}
 
 async function scheduleRefresh(): Promise<void> {
   if (!(await chrome.alarms.get(REFRESH_ALARM))) {
@@ -17,26 +33,29 @@ async function scheduleRefresh(): Promise<void> {
 }
 
 async function refreshInBackground(): Promise<void> {
-  try {
-    await updateBadge();
+  queueBadgeUpdate();
 
+  const today = getToday();
+
+  try {
     const previousCache = await loadJobCache();
     const { jobs } = await refreshJobs();
-
-    await updateBadge();
 
     if (previousCache) {
       const knownCodes = new Set(previousCache.jobs.map(job => job.code));
       const preferences = await loadPreferences();
 
       await notifyNewMatches(
-        jobs.filter(
+        filterOpenJobs(jobs, preferences, today).filter(
           job => !knownCodes.has(job.code) && isMatch(job, preferences)
         )
       );
     }
 
-    await notifyReminders(jobs, getToday());
+    const { statuses, changedJobs } = await refreshJobStatuses(jobs, today);
+
+    await notifyStatusChanges(changedJobs, statuses);
+    await notifyReminders(jobs, today);
   } catch (error) {
     console.warn('Job refresh failed', error);
   }
@@ -64,9 +83,9 @@ chrome.alarms.onAlarm.addListener(alarm => {
     refreshInBackground();
   }
 });
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === 'sync' && PREFERENCES_KEY in changes) {
-    updateBadge();
+chrome.storage.onChanged.addListener(changes => {
+  if (BADGE_KEYS.some(key => key in changes)) {
+    queueBadgeUpdate();
   }
 });
 chrome.permissions.onAdded.addListener(listenForNotificationClicks);

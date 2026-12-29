@@ -22,6 +22,7 @@ export default defineManifest(({ mode }) => {
     manifest_version: 3,
     version: packageJson.version,
     name: '__MSG_extensionName__',
+    short_name: 'Državni natječaji',
     description: '__MSG_extensionDescription__',
     default_locale: 'hr',
     minimum_chrome_version: String(MIN_CHROME_VERSION),
@@ -43,7 +44,7 @@ export default defineManifest(({ mode }) => {
     action: {
       default_icon: ICONS,
       default_popup: 'popup.html',
-      default_title: '__MSG_extensionName__'
+      default_title: 'Državni natječaji'
     },
 
     icons: ICONS

@@ -4,19 +4,31 @@ import { fetchWithRetry } from './fetchWithRetry';
 import {
   type IJobRecord,
   type IJobsResponse,
+  INTERNAL_AD_ID,
   isFixedTerm,
   parseJobs,
+  PUBLIC_COMPETITION_ID,
   type WorkingHours
 } from './parse-jobs';
 import { parsePayBase } from './pay';
+
+export const OPEN_STATUS = 'Prijave u tijeku';
 
 const API_ORIGIN = import.meta.env?.VITE_SELEKCIJA_URL || SELEKCIJA_URL;
 const JOBS_PATH =
   '/MPUCSZ_Backend_Prod/rest/Natjecaji/ObjavljeniNatjecajiList/';
 const JOB_DETAILS_PATH =
   '/MPUCSZ_Backend_Prod/rest/Natjecaji/SkupiDetaljeObjavljenogNatjecaja/';
-const PUBLIC_COMPETITION_ID = 'f47ac10b-58cc-4372-a567-0e02b2c3d479';
-const OPEN_STATUS = 'Prijave u tijeku';
+
+interface IFilter {
+  Property: string;
+  Operation: 'Equals' | 'In';
+  Value: string | string[];
+}
+
+interface IStatusesResponse {
+  Records: { SifraNatjecaja: string; StatusNaziv: string }[];
+}
 
 interface IJobDetails {
   Osnovica?: string;
@@ -28,23 +40,42 @@ interface IOpenJobs {
   payBase: number | undefined;
 }
 
-export function buildOpenJobsUrl(): string {
+function buildListUrl(filters: IFilter[]): string {
   const url = new URL(JOBS_PATH, API_ORIGIN);
 
-  url.searchParams.set(
-    'filters',
-    JSON.stringify([
-      {
-        Property: 'VrstaNatjecajaID',
-        Operation: 'Equals',
-        Value: PUBLIC_COMPETITION_ID
-      },
-      { Property: 'StatusNaziv', Operation: 'Equals', Value: OPEN_STATUS }
-    ])
-  );
+  url.searchParams.set('filters', JSON.stringify(filters));
   url.searchParams.set('sort', 'DatumObjaveNatjecaja desc');
 
   return url.href;
+}
+
+export const buildOpenJobsUrl = (): string =>
+  buildListUrl([
+    {
+      Property: 'VrstaNatjecajaID',
+      Operation: 'In',
+      Value: [PUBLIC_COMPETITION_ID, INTERNAL_AD_ID]
+    },
+    { Property: 'StatusNaziv', Operation: 'Equals', Value: OPEN_STATUS }
+  ]);
+
+export async function fetchStatuses(
+  deadlines: string[]
+): Promise<Map<string, string>> {
+  const response = await fetchWithRetry(
+    buildListUrl([
+      {
+        Property: 'RokZaPrijavuISO8601',
+        Operation: 'In',
+        Value: deadlines
+      }
+    ])
+  );
+  const body: IStatusesResponse = await response.json();
+
+  return new Map(
+    body.Records.map(record => [record.SifraNatjecaja, record.StatusNaziv])
+  );
 }
 
 async function fetchJobDetails(competitionId: string): Promise<IJobDetails> {

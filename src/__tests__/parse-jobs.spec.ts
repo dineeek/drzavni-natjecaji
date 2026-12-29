@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { parseJobs } from '../utils/parse-jobs';
 import openJobs from './fixtures/open-jobs.json';
 
+const LAW = 'AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB';
+const SOCIAL = '3176A070-2203-4A9F-BAAE-1FB0CE17B39C';
+const TECHNICAL = '02DEFF29-EC10-4EAB-AC83-A7CF2982B391';
+
 describe('parseJobs', () => {
   it('should keep every job of the response', () => {
     expect(parseJobs(openJobs)).toHaveLength(openJobs.Records.length);
@@ -30,6 +34,43 @@ describe('parseJobs', () => {
     expect(job.url).toBe(
       'https://selekcija.gov.hr/natjecaji/objavljeni-natjecaji/47053-N-26-3715'
     );
+  });
+
+  it('should link to the page of an internal ad', () => {
+    const [record] = openJobs.Records;
+    const [job] = parseJobs({
+      Records: [
+        {
+          ...record,
+          SifraNatjecaja: '21004/IO/26/2578',
+          VrstaNatjecajaID: '9b2e8f5a-3c4d-4f7a-8b9f-12d3456e7a89'
+        }
+      ]
+    });
+
+    expect(job.isInternal).toBe(true);
+    expect(job.url).toBe(
+      'https://selekcija.gov.hr/interni-oglasi/objavljeni-interni-oglasi/21004-IO-26-2578'
+    );
+  });
+
+  it('should tell a required field from a whole area', () => {
+    const [record] = openJobs.Records;
+    const [job] = parseJobs({
+      Records: [{ ...record, Podrucje: `${SOCIAL},${TECHNICAL}`, Polje: LAW }]
+    });
+
+    expect(job.studyFieldCodes).toEqual([LAW]);
+    expect(job.studyAreaCodes).toEqual([TECHNICAL]);
+  });
+
+  it('should not shout a department written in capitals', () => {
+    const [record] = openJobs.Records;
+    const [job] = parseJobs({
+      Records: [{ ...record, UstrojstvenaJedinicaNaziv: 'SUDSKA PISARNICA' }]
+    });
+
+    expect(job.department).toBe('Sudska pisarnica');
   });
 
   it('should give a trainee 90 percent of the job coefficient', () => {

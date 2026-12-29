@@ -1,30 +1,37 @@
 import { createServer } from 'node:http';
 import { text } from 'node:stream/consumers';
 import { addDays, getToday } from '../src/utils/dates.ts';
+import { OPEN_STATUS } from '../src/utils/fetch-jobs.ts';
+import {
+  type IJobRecord,
+  PUBLIC_COMPETITION_ID
+} from '../src/utils/parse-jobs.ts';
 
-export const BUILD_PORT = 4320;
+export const BUILD_PORT = 4820;
 
-interface IRecordChanges {
+interface IRecordChanges extends Partial<IJobRecord> {
   SifraNatjecaja: string;
-  RadnoMjestoNaziv?: string;
-  DrzavnoTijeloNaziv?: string;
-  UstrojstvenaJedinicaNaziv?: string;
-  MjestoRada?: string;
-  StrucnaSprema?: string;
-  Koeficijent?: number;
-  JeVjezbenik?: boolean;
-  VrstaRadnogOdnosa?: string;
+  StatusNaziv?: string;
   hours?: number;
   daysLeft?: number;
 }
 
-export const createRecord = ({ daysLeft = 5, ...changes }: IRecordChanges) => ({
+export const createRecord = ({
+  daysLeft = 5,
+  ...changes
+}: IRecordChanges): JobRecord => ({
   ID: changes.SifraNatjecaja,
   RadnoMjestoNaziv: 'referent',
   DrzavnoTijeloNaziv: 'OPĆINSKI SUD U RIJECI',
   UstrojstvenaJedinicaNaziv: 'Pisarnica',
   MjestoRada: 'Rijeka',
   StrucnaSprema: 'Razina 4.2 HKO-a (SSS)',
+  Podrucje: null,
+  Polje: null,
+  Zanimanje: 'upravna, ekonomska ili birotehnička struka ili gimnazija',
+  TrazeniBrojIzvrsitelja: 1,
+  VrstaNatjecajaID: PUBLIC_COMPETITION_ID,
+  StatusNaziv: OPEN_STATUS,
   Koeficijent: 1.4,
   JeVjezbenik: false,
   VrstaRadnogOdnosa: 'Neodređeno',
@@ -32,7 +39,26 @@ export const createRecord = ({ daysLeft = 5, ...changes }: IRecordChanges) => ({
   ...changes
 });
 
-export type JobRecord = ReturnType<typeof createRecord>;
+export interface JobRecord extends IJobRecord {
+  StatusNaziv: string;
+  hours?: number;
+}
+
+interface IFilter {
+  Property: keyof JobRecord;
+  Value: string | string[];
+}
+
+function filterRecords(records: JobRecord[], url = ''): JobRecord[] {
+  const { searchParams } = new URL(url, 'http://localhost');
+  const filters: IFilter[] = JSON.parse(searchParams.get('filters') ?? '[]');
+
+  return records.filter(record =>
+    filters.every(({ Property, Value }) =>
+      [Value].flat().includes(String(record[Property]))
+    )
+  );
+}
 
 export interface ISelekcijaServer {
   serve: (records: JobRecord[]) => void;
@@ -48,7 +74,7 @@ export async function startSelekcijaServer(
   let failureStatus: number | undefined;
   let payBase = '1,035';
   const server = createServer(async (request, response) => {
-    let body: object = { Records: records };
+    let body: object = { Records: filterRecords(records, request.url) };
 
     if (request.method === 'POST') {
       const { NatjecajID } = JSON.parse(await text(request));

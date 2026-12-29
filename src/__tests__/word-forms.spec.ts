@@ -10,6 +10,7 @@ describe('hasSimilarWords', () => {
     ['savjetnica', 'Viši savjetnik'],
     ['policija', 'Policijski tehničar'],
     ['viši inspektor', 'Inspektor - viši'],
+    ['Poreznik - I. vrste', 'Poreznik - I. vrste - vježbenik/ica'],
     ['', 'Referent']
   ])('should find "%s" in "%s"', (query, text) => {
     expect(hasSimilarWords(text, query)).toBe(true);
@@ -20,7 +21,9 @@ describe('hasSimilarWords', () => {
     ['informatika', 'Savjetnik za informacijske sustave'],
     ['viši inspektor', 'Inspektor'],
     ['it', 'Voditelj odjela'],
-    ['vozač', 'Voditelj odjela']
+    ['vozač', 'Voditelj odjela'],
+    ['Poreznik - I. vrste', 'Poreznik - II. vrste'],
+    ['Poreznik - I. vrste', 'Poreznik - III. vrste']
   ])('should not find "%s" in "%s"', (query, text) => {
     expect(hasSimilarWords(text, query)).toBe(false);
   });

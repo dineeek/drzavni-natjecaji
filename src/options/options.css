@@ -62,7 +62,12 @@ legend {
 }
 
 .add-row button:hover {
-  background: color-mix(in srgb, var(--color-accent) 85%, var(--color-text));
+  background: color-mix(in srgb, var(--color-accent) 85%, #000);
+}
+
+.unknown-item {
+  margin-top: 6px;
+  font-weight: 600;
 }
 
 .items {
@@ -123,10 +128,30 @@ legend {
   margin-top: 4px;
 }
 
+.check .count {
+  margin-left: 0;
+}
+
 .check input {
   width: 17px;
   height: 17px;
   accent-color: var(--color-accent);
+}
+
+.behavior {
+  margin-top: 32px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 26px;
+}
+
+.behavior legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.behavior legend + * {
+  clear: both;
 }
 
 .pay-note {
@@ -161,4 +186,23 @@ legend {
 
 .results > .hint {
   flex: none;
+}
+
+@media (min-width: 920px) {
+  main {
+    display: grid;
+    grid-template-columns: 480px 300px;
+    column-gap: 56px;
+    align-items: start;
+    max-width: 884px;
+  }
+
+  .results {
+    top: 40px;
+    bottom: auto;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0;
+    box-shadow: none;
+  }
 }

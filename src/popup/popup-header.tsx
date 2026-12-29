@@ -11,12 +11,13 @@ interface IPopupHeaderProps {
 
 const describePreferences = (preferences: IPreferences): string =>
   [
-    ...preferences.towns,
     describeEducation(preferences.educationLevels),
-    ...preferences.keywords
+    preferences.qualifications.join(', '),
+    preferences.towns.join(', '),
+    preferences.keywords.join(', ')
   ]
     .filter(Boolean)
-    .join(', ');
+    .join(' · ');
 
 export function PopupHeader({
   preferences,
@@ -44,6 +45,13 @@ export function PopupHeader({
       <header className="head">
         <h1>{localize('messageNoMatches')}</h1>
         <p>{localize('hintNoMatches', describePreferences(preferences))}</p>
+        <button
+          type="button"
+          className="text-button"
+          onClick={() => chrome.runtime.openOptionsPage()}
+        >
+          {localize('buttonChangeSettings')}
+        </button>
       </header>
     );
   }

@@ -60,7 +60,7 @@ test('matches come first and are new only once', async ({
     '2 nova natječaja za Vas'
   );
   await expect(match).toContainText('Inspektor');
-  await expect(match).toContainText('Općinski sud u Rijeci, VSS, još 5 dana');
+  await expect(match).toContainText('Općinski sud u Rijeci · VSS · još 5 dana');
   await expect(match).toContainText('2.122 €');
   await expect(popup.getByRole('heading', { level: 2 })).toHaveText(
     '1 ostali natječaj'
@@ -84,7 +84,7 @@ test('a week without a match says so', async ({
   await expect(popup.getByRole('heading', { level: 1 })).toHaveText(
     'Trenutačno nema natječaja za Vas'
   );
-  await expect(popup.locator('.head')).toContainText('Zadar, VSS');
+  await expect(popup.locator('.head')).toContainText('Tražite: VSS · Zadar.');
 });
 
 test('search ignores accents and the columns sort', async ({ openPopup }) => {
@@ -107,7 +107,46 @@ test('search ignores accents and the columns sort', async ({ openPopup }) => {
   await expect(popup.getByText('Nema natječaja za „pilot”')).toBeVisible();
 });
 
-test('jobs that look the same show their department', async ({
+test('search covers the matches and says how much it found', async ({
+  openPopup,
+  setPreferences
+}) => {
+  await setPreferences({ towns: ['Rijeka'] });
+  const popup = await openPopup();
+
+  await expect(popup.locator('.matches .job')).toHaveCount(2);
+  await popup.getByRole('searchbox').fill('inspektor');
+  await expect(popup.locator('.title')).toHaveText(['Inspektor']);
+  await expect(popup.getByRole('heading', { level: 2 })).toHaveText(
+    '1 pronađeni natječaj'
+  );
+  await expect(popup.getByRole('searchbox')).toBeFocused();
+
+  await popup.getByRole('searchbox').fill('');
+  await expect(popup.locator('.matches .job')).toHaveCount(2);
+});
+
+test('a click anywhere in the row opens the job', async ({
+  extension,
+  openPopup
+}) => {
+  await extension.context.route('https://selekcija.gov.hr/**', route =>
+    route.fulfill({ body: 'job page' })
+  );
+  const popup = await openPopup();
+  const [page] = await Promise.all([
+    extension.context.waitForEvent('page'),
+    popup.locator('.job', { hasText: 'Referent' }).locator('.town').click({
+      force: true
+    })
+  ]);
+
+  expect(page.url()).toBe(
+    'https://selekcija.gov.hr/natjecaji/objavljeni-natjecaji/1-N-26-2'
+  );
+});
+
+test('every job shows its department and the number of positions', async ({
   server,
   openPopup,
   runBackgroundCheck
@@ -117,16 +156,19 @@ test('jobs that look the same show their department', async ({
     {
       ...CLERK,
       SifraNatjecaja: '1/N/26/9',
-      UstrojstvenaJedinicaNaziv: 'Arhiv'
+      UstrojstvenaJedinicaNaziv: 'ODJEL ZA ARHIV',
+      TrazeniBrojIzvrsitelja: 7
     },
     TECHNICIAN
   ]);
   await runBackgroundCheck();
   const popup = await openPopup();
 
-  await expect(popup.getByText('Rijeci, Pisarnica, SSS')).toHaveCount(1);
-  await expect(popup.getByText('Rijeci, Arhiv, SSS')).toHaveCount(1);
-  await expect(popup.getByText('Rijeci, SSS')).toHaveCount(1);
+  await expect(popup.getByText('Pisarnica', { exact: true })).toHaveCount(2);
+  await expect(
+    popup.locator('.job', { hasText: 'Odjel za arhiv' })
+  ).toContainText('SSS · 7 izvršitelja · do');
+  await expect(popup.getByText('izvršitelja')).toHaveCount(1);
 });
 
 test('a saved job stays after it leaves the open list', async ({
@@ -149,6 +191,60 @@ test('a saved job stays after it leaves the open list', async ({
   await expect(popup.locator('.saved')).toHaveCount(0);
 });
 
+test('a job that does not fit into synced storage says so', async ({
+  extension,
+  openPopup
+}) => {
+  const popup = await openPopup();
+
+  await extension.serviceWorker.evaluate(async () => {
+    for (let index = 0; index < 13; index++) {
+      await chrome.storage.sync.set({ [`filler${index}`]: 'x'.repeat(7860) });
+    }
+  });
+  await popup.getByRole('button', { name: 'Spremi: Referent' }).click();
+
+  await expect(popup.getByRole('status')).toContainText(
+    'Spremanje nije uspjelo.'
+  );
+  await expect(popup.locator('.saved')).toHaveCount(0);
+});
+
+test('a saved job shows its official stage after the deadline', async ({
+  server,
+  extension,
+  openPopup,
+  runBackgroundCheck
+}) => {
+  const popup = await openPopup();
+  const savedJob = popup.locator('.saved .job');
+
+  await popup.getByRole('button', { name: 'Spremi: Referent' }).click();
+  await expect(savedJob).toContainText('još 12 dana');
+  await runBackgroundCheck();
+
+  server.serve([
+    INSPECTOR,
+    TECHNICIAN,
+    {
+      ...CLERK,
+      StatusNaziv: 'Pozivanje kandidata i postupak testiranja u tijeku'
+    }
+  ]);
+  await runBackgroundCheck();
+  await popup.reload();
+  await expect(savedJob).toContainText('testiranje u tijeku');
+  await expect(savedJob.locator('.note')).toHaveCount(0);
+
+  await extension.serviceWorker.evaluate(() =>
+    chrome.storage.local.remove('statuses_checked_on')
+  );
+  server.serve([INSPECTOR, TECHNICIAN, { ...CLERK, StatusNaziv: 'Novo' }]);
+  await runBackgroundCheck();
+  await popup.reload();
+  await expect(savedJob).toContainText('Novo');
+});
+
 test('a saved job shows its reminder when notifications are on', async ({
   openPopup,
   setPreferences
@@ -159,7 +255,7 @@ test('a saved job shows its reminder when notifications are on', async ({
   await popup.getByRole('button', { name: 'Spremi: Referent' }).click();
 
   await expect(popup.locator('.saved .job')).toContainText(
-    `podsjetnik ${formatDay(addDays(getToday(), 9), 'hr')}`
+    `još 12 dana · podsjetnik ${formatDay(addDays(getToday(), 9), 'hr')}`
   );
 });
 
@@ -288,9 +384,9 @@ test('a part-time job shows its hours and half of the pay', async ({
   const jobs = popup.locator('.job');
 
   await expect(popup.locator('.pay')).toHaveText(['1.553 €', '1.035 €']);
-  await expect(jobs.first()).toContainText('SSS, na određeno, do');
+  await expect(jobs.first()).toContainText('SSS · na određeno · do');
   await expect(jobs.last()).toContainText(
-    'VSS, na određeno, nepuno radno vrijeme (4 h), do'
+    'VSS · na određeno · nepuno radno vrijeme (4 h) · do'
   );
 });
 
@@ -308,6 +404,32 @@ test('the badge keeps its number when a setting finds jobs already seen', async 
 
   await setPreferences({ keywords: ['pilot'] });
   await expect.poll(async () => (await badge())[0]).toBe('');
+});
+
+test('a slow popup does not bring back an old badge number', async ({
+  extension,
+  setPreferences
+}) => {
+  const badge = async () => (await readBadge(extension.serviceWorker))[0];
+
+  await setPreferences({ keywords: ['informatika'] });
+  await expect.poll(badge).toBe('1');
+  const popup = await extension.context.newPage();
+  await popup.addInitScript(() => {
+    const setBadgeText = chrome.action.setBadgeText.bind(chrome.action);
+
+    chrome.action.setBadgeText = async (details: { text?: string }) => {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      await setBadgeText(details);
+    };
+  });
+  await popup.goto(`${extension.url}/popup.html`);
+  await expect(popup.locator('.matches .job')).toHaveCount(1);
+  await setPreferences({ keywords: ['pilot'] });
+  await expect.poll(badge).toBe('');
+  await popup.waitForTimeout(1500);
+
+  expect(await badge()).toBe('');
 });
 
 test('the badge comes back when the site is down', async ({

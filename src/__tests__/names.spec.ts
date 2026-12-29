@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { toEmployerName } from '../utils/names';
+import { toOfficeName } from '../utils/names';
 
-describe('toEmployerName', () => {
+describe('toOfficeName', () => {
   it.each([
     ['DRŽAVNI INSPEKTORAT', 'Državni inspektorat'],
     ['OPĆINSKI SUD U SLAVONSKOM BRODU', 'Općinski sud u Slavonskom Brodu'],
@@ -26,6 +26,6 @@ describe('toEmployerName', () => {
     ],
     ['Zatvor u Puli-Pola', 'Zatvor u Puli-Pola']
   ])('should turn %s into %s', (name, employer) => {
-    expect(toEmployerName(name)).toBe(employer);
+    expect(toOfficeName(name)).toBe(employer);
   });
 });

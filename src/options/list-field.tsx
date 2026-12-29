@@ -1,6 +1,6 @@
 import { type FormEvent, useId, useState } from 'react';
+import { addItems, readItems } from '../utils/add-items';
 import { localize } from '../utils/localize';
-import { toPlainText } from '../utils/plain-text';
 
 interface IListFieldProps {
   label: string;
@@ -8,22 +8,10 @@ interface IListFieldProps {
   placeholder: string;
   items: string[];
   suggestions: string[];
+  listOnlyMessage?: string;
   countJobs?: (item: string) => number;
   onChange: (items: string[]) => void;
 }
-
-const addItems = (items: string[], text: string): string[] =>
-  text
-    .split(',')
-    .map(item => item.trim())
-    .filter(toPlainText)
-    .reduce(
-      (list, item) =>
-        list.some(other => toPlainText(other) === toPlainText(item))
-          ? list
-          : [...list, item],
-      items
-    );
 
 export function ListField({
   label,
@@ -31,16 +19,28 @@ export function ListField({
   placeholder,
   items,
   suggestions,
+  listOnlyMessage,
   countJobs,
   onChange
 }: IListFieldProps) {
   const [text, setText] = useState('');
+  const [hasUnknownItem, setHasUnknownItem] = useState(false);
   const id = useId();
 
   const onSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
 
-    const newItems = addItems(items, text);
+    const typedItems = readItems(text, suggestions);
+
+    if (
+      listOnlyMessage &&
+      typedItems.some(item => !suggestions.includes(item))
+    ) {
+      setHasUnknownItem(true);
+      return;
+    }
+
+    const newItems = addItems(items, typedItems);
 
     if (newItems.length > items.length) {
       onChange(newItems);
@@ -64,7 +64,10 @@ export function ListField({
           list={`${id}-suggestions`}
           aria-describedby={`${id}-hint`}
           value={text}
-          onChange={event => setText(event.target.value)}
+          onChange={event => {
+            setText(event.target.value);
+            setHasUnknownItem(false);
+          }}
         />
         <datalist id={`${id}-suggestions`}>
           {suggestions.map(suggestion => (
@@ -73,6 +76,11 @@ export function ListField({
         </datalist>
         <button type="submit">{localize('buttonAdd')}</button>
       </div>
+      {hasUnknownItem && (
+        <p className="unknown-item" role="alert">
+          {listOnlyMessage}
+        </p>
+      )}
       {items.length > 0 && (
         <ul className="items">
           {items.map(item => (

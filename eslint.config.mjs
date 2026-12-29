@@ -7,6 +7,7 @@ export default tseslint.config(
     ignores: [
       'dist/',
       'dist-e2e/',
+      'dist-e2e-optional/',
       'node_modules/',
       'playwright-report/',
       'test-results/'

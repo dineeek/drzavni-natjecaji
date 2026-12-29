@@ -2,7 +2,12 @@ import { expect, test } from '@playwright/test';
 import { EMPTY_PREFERENCES } from '../src/utils/preferences.ts';
 import { buildOpenJobsUrl } from '../src/utils/fetch-jobs.ts';
 import { isMatch } from '../src/utils/match-job.ts';
-import { parseJobs } from '../src/utils/parse-jobs.ts';
+import {
+  type IJobsResponse,
+  parseJobs,
+  PUBLIC_COMPETITION_ID
+} from '../src/utils/parse-jobs.ts';
+import { acceptsQualification } from '../src/utils/qualifications.ts';
 import { type IExtension, openExtension } from './open-extension.ts';
 
 const PREFERENCES = {
@@ -13,10 +18,16 @@ const PREFERENCES = {
 
 let extension: IExtension;
 
-const fetchJobs = async () => {
+interface IOfficialField {
+  Nazivi: string;
+}
+
+const fetchJobs = async (isInternal = false) => {
   const response = await fetch(buildOpenJobsUrl());
 
-  return parseJobs(await response.json());
+  return parseJobs(await response.json()).filter(
+    job => job.isInternal === isInternal
+  );
 };
 
 test.beforeEach(async () => {
@@ -56,6 +67,18 @@ test('job link opens the official job page', async () => {
   });
 });
 
+test('internal ad link opens the official ad', async () => {
+  const [ad] = await fetchJobs(true);
+  const page = await extension.context.newPage();
+
+  test.skip(!ad, 'No internal ad is open');
+  await page.goto(ad.url);
+
+  await expect(page.getByText(`INTERNI OGLAS ${ad.code}`)).toBeVisible({
+    timeout: 20_000
+  });
+});
+
 test('settings page renders', async () => {
   const page = await extension.context.newPage();
 
@@ -68,12 +91,19 @@ test('settings page renders', async () => {
 test('every job in the popup matches its official details', async () => {
   test.setTimeout(120_000);
 
-  const list = await (await fetch(buildOpenJobsUrl())).json();
+  const { Records }: IJobsResponse = await (
+    await fetch(buildOpenJobsUrl())
+  ).json();
+  const list = {
+    Records: Records.filter(
+      record => record.VrstaNatjecajaID === PUBLIC_COMPETITION_ID
+    )
+  };
   const popup = await extension.context.newPage();
   await popup.goto(`${extension.url}/popup.html`);
   await expect(popup.locator('.job')).toHaveCount(list.Records.length);
 
-  const readOfficialRow = async (record: { ID: string }) => {
+  const readOfficialJob = async (record: { ID: string }) => {
     const response = await fetch(
       new URL(
         '../SkupiDetaljeObjavljenogNatjecaja/',
@@ -93,20 +123,27 @@ test('every job in the popup matches its official details', async () => {
       (details.Vjezbenik ? 0.9 : 1) *
       ((details.BrojRadnihSati ?? 8) / 8);
 
-    return [
-      details.Sifra.replaceAll('/', '-'),
-      details.MjestoRada.trim(),
-      `do ${day}. ${month}.`,
-      details.VrstaRadnogOdnosa === 'Određeno',
-      Math.round(pay)
-    ].join(' | ');
+    return {
+      code: details.Sifra,
+      fields: details.StrucnaSprema.flatMap(
+        (education: { PodrucjePoljeGranaNazivi?: IOfficialField[] }) =>
+          (education.PodrucjePoljeGranaNazivi ?? []).map(field => field.Nazivi)
+      ),
+      row: [
+        details.Sifra.replaceAll('/', '-'),
+        details.MjestoRada.trim(),
+        `do ${day}. ${month}.`,
+        details.VrstaRadnogOdnosa === 'Određeno',
+        Math.round(pay)
+      ].join(' | ')
+    };
   };
-  const officialRows: string[] = [];
+  const officialJobs: { code: string; fields: string[]; row: string }[] = [];
 
   for (let start = 0; start < list.Records.length; start += 5) {
-    officialRows.push(
+    officialJobs.push(
       ...(await Promise.all(
-        list.Records.slice(start, start + 5).map(readOfficialRow)
+        list.Records.slice(start, start + 5).map(readOfficialJob)
       ))
     );
   }
@@ -126,5 +163,24 @@ test('every job in the popup matches its official details', async () => {
     })
   );
 
-  expect(popupRows.sort()).toEqual(officialRows.sort());
+  expect(popupRows.sort()).toEqual(officialJobs.map(job => job.row).sort());
+
+  const findJobsFor = (names: string[]) =>
+    officialJobs
+      .filter(job => job.fields.some(field => names.includes(field)))
+      .map(job => job.code)
+      .sort();
+
+  for (const [qualification, area] of [
+    ['Pravo', 'Područje društvenih znanosti'],
+    ['Ekonomija', 'Područje društvenih znanosti'],
+    ['Računarstvo', 'Područje tehničkih znanosti']
+  ]) {
+    expect(
+      parseJobs(list)
+        .filter(job => acceptsQualification(job, qualification))
+        .map(job => job.code)
+        .sort()
+    ).toEqual(findJobsFor([area, `${area}, ${qualification}`]));
+  }
 });

@@ -29,7 +29,7 @@ const capitalizeWords = (text: string): string =>
 const toProperName = (text: string): string =>
   PROPER_NAMES.find(name => name.toLowerCase() === text.toLowerCase()) ?? text;
 
-export function toEmployerName(name: string): string {
+export function toOfficeName(name: string): string {
   if (name !== name.toUpperCase()) {
     return name;
   }

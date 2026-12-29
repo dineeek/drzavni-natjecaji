@@ -1,6 +1,8 @@
+import { type ReactNode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { IJob, ISavedJob } from '../models/job.model';
 import { formatDay, getToday } from '../utils/dates';
+import { OPEN_STATUS } from '../utils/fetch-jobs';
 import { getLocale, localize, localizeCount } from '../utils/localize';
 import { describeDaysLeft } from '../utils/notifications';
 import { SettingsIcon } from './icons';
@@ -10,26 +12,33 @@ import { PopupHeader } from './popup-header';
 import './popup.css';
 import { useJobs } from './use-jobs';
 
-const getLookKey = (job: IJob): string =>
-  [job.title, job.employer, job.town].join('|');
-
-function findLookalikes(jobs: IJob[]): Set<string> {
-  const lookKeys = jobs.map(getLookKey);
-
-  return new Set(
-    lookKeys.filter((lookKey, index) => lookKeys.indexOf(lookKey) !== index)
-  );
-}
-
 const formatCheckTime = (fetchedAt: number): string =>
   localize('labelChecked', [
     formatDay(getToday(new Date(fetchedAt)), getLocale()),
     new Date(fetchedAt).toLocaleTimeString(getLocale(), { timeStyle: 'short' })
   ]);
 
+const Footer = ({ children }: { children?: ReactNode }) => (
+  <footer>
+    <span role="status">{children}</span>
+    <button type="button" onClick={() => chrome.runtime.openOptionsPage()}>
+      <SettingsIcon />
+      {localize('labelSettings')}
+    </button>
+  </footer>
+);
+
 function Popup() {
-  const { view, newCodes, savedJobs, hasFailed, retry, toggleSaved } =
-    useJobs();
+  const {
+    view,
+    newCodes,
+    savedJobs,
+    hasFailed,
+    hasSaveFailed,
+    retry,
+    toggleSaved
+  } = useJobs();
+  const [searchText, setSearchText] = useState('');
   const today = getToday();
 
   if (!view) {
@@ -38,6 +47,7 @@ function Popup() {
         {hasFailed ? (
           <div className="head" role="alert">
             <h1>{localize('messageLoadError')}</h1>
+            <p>{localize('hintLoadError')}</p>
             <button type="button" className="set-up" onClick={retry}>
               {localize('buttonRetry')}
             </button>
@@ -45,11 +55,14 @@ function Popup() {
         ) : (
           <p className="head">{localize('messageLoading')}</p>
         )}
+        <Footer />
       </main>
     );
   }
 
-  const { openJobs, preferences, canRemind, payBase } = view;
+  const { openJobs, openCodes, preferences, statuses, canRemind, payBase } =
+    view;
+  const isSearching = !!searchText.trim();
   const isNew = (job: IJob): boolean => newCodes.includes(job.code);
   const matches = view.matches.toSorted(
     (first, second) =>
@@ -58,21 +71,31 @@ function Popup() {
   );
   const newMatchCount = matches.filter(isNew).length;
   const savedCodes = new Set(savedJobs.map(({ job }) => job.code));
-  const openCodes = new Set(openJobs.map(job => job.code));
   const otherJobs = openJobs.filter(
     job => !matches.includes(job) && !savedCodes.has(job.code)
   );
-  const lookalikes = findLookalikes(openJobs);
+
+  const readStage = ({ code }: IJob): string | undefined =>
+    openCodes.has(code) || statuses[code] === OPEN_STATUS
+      ? undefined
+      : statuses[code];
 
   const describeMatch = (job: IJob): string => {
     const daysLeft = describeDaysLeft(job.deadline, today);
 
     return isNew(job) && newMatchCount < matches.length
-      ? `${localize('labelNew')}, ${daysLeft}`
+      ? `${localize('labelNew')} · ${daysLeft}`
       : daysLeft;
   };
 
-  const describeSavedJob = ({ job, reminders }: ISavedJob): string => {
+  const describeSavedJob = ({
+    job,
+    reminders
+  }: ISavedJob): string | undefined => {
+    if (readStage(job)) {
+      return undefined;
+    }
+
     if (job.deadline < today) {
       return localize('messageDeadlinePassed');
     }
@@ -81,19 +104,21 @@ function Popup() {
       return localize('messageNoLongerOpen');
     }
 
+    const daysLeft = describeDaysLeft(job.deadline, today);
+
     return canRemind && reminders.length
-      ? localize('labelReminder', formatDay(reminders[0], getLocale()))
-      : describeDaysLeft(job.deadline, today);
+      ? `${daysLeft} · ${localize('labelReminder', formatDay(reminders[0], getLocale()))}`
+      : daysLeft;
   };
 
-  const renderJob = (job: IJob, note: string) => (
+  const renderJob = (job: IJob, note?: string, status?: string) => (
     <JobRow
       key={job.code}
       job={job}
       payBase={payBase}
       note={note}
+      status={status}
       isSaved={savedCodes.has(job.code)}
-      hasLookalike={lookalikes.has(getLookKey(job))}
       onToggleSaved={toggleSaved}
     />
   );
@@ -105,52 +130,63 @@ function Popup() {
         matchCount={matches.length}
         newMatchCount={newMatchCount}
       />
-      {matches.length > 0 && (
+      {matches.length > 0 && !isSearching && (
         <ul className="matches">
           {matches.map(job => renderJob(job, describeMatch(job)))}
         </ul>
       )}
-      {savedJobs.length > 0 && (
+      {savedJobs.length > 0 && !isSearching && (
         <section className="saved">
           <h2>{localize('labelSaved')}</h2>
           <ul>
             {savedJobs.map(savedJob =>
-              renderJob(savedJob.job, describeSavedJob(savedJob))
+              renderJob(
+                savedJob.job,
+                describeSavedJob(savedJob),
+                readStage(savedJob.job)
+              )
             )}
           </ul>
+          {!canRemind &&
+            savedJobs.some(({ job }) => openCodes.has(job.code)) && (
+              <p className="reminders-off">
+                {localize('messageRemindersOff')}{' '}
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => chrome.runtime.openOptionsPage()}
+                >
+                  {localize('buttonTurnOnNotifications')}
+                </button>
+              </p>
+            )}
         </section>
       )}
       {openJobs.length ? (
-        <section className="others">
-          <h2>
-            {localizeCount(
-              matches.length || savedJobs.length ? 'otherJobs' : 'openJobs',
-              otherJobs.length
-            )}
-          </h2>
-          <JobTable
-            jobs={otherJobs}
-            renderJob={job =>
-              renderJob(
-                job,
-                localize('labelDeadline', formatDay(job.deadline, getLocale()))
-              )
-            }
-          />
-        </section>
+        <JobTable
+          heading={localizeCount(
+            matches.length || savedJobs.length ? 'otherJobs' : 'openJobs',
+            otherJobs.length
+          )}
+          jobs={isSearching ? openJobs : otherJobs}
+          searchText={searchText}
+          onSearch={setSearchText}
+          renderJob={job =>
+            renderJob(
+              job,
+              localize('labelDeadline', formatDay(job.deadline, getLocale()))
+            )
+          }
+        />
       ) : (
         <p className="nothing-open">{localize('messageNoOpenJobs')}</p>
       )}
-      <footer>
-        <span role="status">
-          {hasFailed && `${localize('messageRefreshFailed')} `}
-          {formatCheckTime(view.fetchedAt)}
-        </span>
-        <button type="button" onClick={() => chrome.runtime.openOptionsPage()}>
-          <SettingsIcon />
-          {localize('labelSettings')}
-        </button>
-      </footer>
+      <Footer>
+        {hasFailed && `${localize('messageRefreshFailed')} `}
+        {hasSaveFailed
+          ? localize('messageSaveError')
+          : formatCheckTime(view.fetchedAt)}
+      </Footer>
     </main>
   );
 }

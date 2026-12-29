@@ -29,6 +29,7 @@ const TECHNICIAN = createRecord({
 export const RECORDS: JobRecord[] = [INSPECTOR, CLERK, TECHNICIAN];
 
 interface IFixtures {
+  buildDirectory: string;
   server: ISelekcijaServer;
   extension: IExtension;
   openPopup: () => Promise<Page>;
@@ -46,6 +47,8 @@ const readLastFetchTime = ({ serviceWorker }: IExtension): Promise<number> =>
   });
 
 export const test = base.extend<IFixtures>({
+  buildDirectory: ['dist-e2e', { option: true }],
+
   server: [
     async ({}, use, { parallelIndex }) => {
       const server = await startSelekcijaServer(getWorkerPort(parallelIndex));
@@ -57,9 +60,13 @@ export const test = base.extend<IFixtures>({
     { auto: true }
   ],
 
-  extension: async ({ deviceScaleFactor }, use, { parallelIndex }) => {
+  extension: async (
+    { buildDirectory, deviceScaleFactor },
+    use,
+    { parallelIndex }
+  ) => {
     const extension = await openExtension(
-      'dist-e2e',
+      buildDirectory,
       [
         `--host-rules=MAP localhost:${BUILD_PORT} 127.0.0.1:${getWorkerPort(parallelIndex)}`
       ],

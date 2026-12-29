@@ -2,10 +2,10 @@ import type { IJob, ISavedJob } from '../models/job.model';
 import { addDays } from './dates';
 
 const SAVED_JOB_PREFIX = 'saved:';
-const EARLY_REMINDER_DAYS = 3;
+const REMINDER_DAYS = [3, 1, 0];
 
 export const getReminders = (deadline: string, today: string): string[] =>
-  [addDays(deadline, -EARLY_REMINDER_DAYS), deadline].filter(
+  REMINDER_DAYS.map(days => addDays(deadline, -days)).filter(
     day => day > today
   );
 

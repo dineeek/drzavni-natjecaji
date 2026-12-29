@@ -155,3 +155,26 @@ test('sends no reminder for a saved job that was cancelled', async ({
     .toEqual([]);
   expect(await readNotifications(extension.serviceWorker)).toEqual([]);
 });
+
+test('tells when a saved job moves to testing', async ({
+  server,
+  extension,
+  setPreferences,
+  runBackgroundCheck
+}) => {
+  await setPreferences({ notify: true });
+  await runBackgroundCheck();
+  await saveInspector(extension.serviceWorker, []);
+  await runBackgroundCheck();
+  server.serve([
+    {
+      ...INSPECTOR,
+      StatusNaziv: 'Pozivanje kandidata i postupak testiranja u tijeku'
+    }
+  ]);
+  await runBackgroundCheck();
+
+  await expect
+    .poll(() => readNotifications(extension.serviceWorker))
+    .toEqual([`${JOB_PAGE}1`]);
+});

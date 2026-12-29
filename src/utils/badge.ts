@@ -1,6 +1,6 @@
 import { getToday } from './dates';
 import { loadJobCache } from './job-cache';
-import { isMatch } from './match-job';
+import { filterOpenJobs, isMatch } from './match-job';
 import { loadPreferences } from './preferences';
 import { loadSeenCodes } from './seen-jobs';
 
@@ -13,10 +13,11 @@ export async function updateBadge(): Promise<void> {
     loadPreferences(),
     loadSeenCodes()
   ]);
-  const today = getToday();
-  const matches = (cache?.jobs ?? []).filter(
-    job => job.deadline >= today && isMatch(job, preferences)
-  );
+  const matches = filterOpenJobs(
+    cache?.jobs ?? [],
+    preferences,
+    getToday()
+  ).filter(job => isMatch(job, preferences));
   const hasNewMatch = matches.some(job => !seenCodes.includes(job.code));
 
   await chrome.action.setBadgeTextColor({ color: '#ffffff' });

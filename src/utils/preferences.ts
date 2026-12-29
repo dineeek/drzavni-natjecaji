@@ -5,7 +5,9 @@ export const PREFERENCES_KEY = 'preferences';
 export const EMPTY_PREFERENCES: IPreferences = {
   towns: [],
   educationLevels: [],
+  qualifications: [],
   keywords: [],
+  showInternal: false,
   notify: false
 };
 

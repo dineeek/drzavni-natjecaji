@@ -3,7 +3,7 @@
     "message": "en"
   },
   "extensionName": {
-    "message": "Državni natječaji"
+    "message": "Državni natječaji: Croatian civil service jobs"
   },
   "extensionDescription": {
     "message": "Unofficial extension that picks out Croatian civil service jobs for you: job, place, pay and deadlines."
@@ -29,7 +29,7 @@
     "message": "Settings"
   },
   "messageSettingsIntro": {
-    "message": "Choose what you are looking for. The number shows how many such jobs are open now."
+    "message": "A job is for you when it fits every field you fill in. One choice within a field is enough. The number next to a choice shows how many such jobs are open now."
   },
   "labelTowns": {
     "message": "Place of work"
@@ -53,16 +53,16 @@
     "message": "Four-year secondary school (SSS)"
   },
   "educationBachelor": {
-    "message": "Bachelor's or professional degree (VŠS)"
+    "message": "Bachelor's degree, university or professional (VŠS)"
   },
   "educationMaster": {
-    "message": "Master's degree (VSS)"
+    "message": "Master's degree, university or professional (VSS)"
   },
   "labelKeywords": {
     "message": "Job"
   },
   "hintKeywords": {
-    "message": "An occupation or a field. You can add more than one."
+    "message": "A Croatian word from the job title, department or employer. You can add more than one."
   },
   "buttonAdd": {
     "message": "Add"
@@ -168,7 +168,7 @@
     "message": "last day to apply"
   },
   "hintNoPreferences": {
-    "message": "Choose a job, place or education level. Your jobs will be at the top."
+    "message": "Choose an education level, a field of study or a place. Your jobs will be at the top."
   },
   "buttonSetUp": {
     "message": "Set up"
@@ -177,7 +177,7 @@
     "message": "No open jobs for you right now"
   },
   "hintNoMatches": {
-    "message": "$PREFERENCES$. New ones usually come out on Friday afternoon.",
+    "message": "You are looking for: $PREFERENCES$. New jobs usually come out on Friday afternoon.",
     "placeholders": {
       "preferences": {
         "content": "$1"
@@ -217,7 +217,7 @@
     "message": "Search"
   },
   "placeholderSearch": {
-    "message": "Title, employer or place"
+    "message": "Title, employer, department or place"
   },
   "messageNothingFound": {
     "message": "No jobs for “$TEXT$”. Try a shorter word.",
@@ -253,13 +253,13 @@
     "message": "Try again"
   },
   "labelNotify": {
-    "message": "Tell me about new jobs and deadlines of saved jobs"
+    "message": "Tell me about new jobs for me, and about the deadline and progress of saved ones"
   },
   "labelNotifications": {
     "message": "Notifications"
   },
   "hintNotifications": {
-    "message": "The check runs every three hours while Chrome is open."
+    "message": "The check runs every three hours while Chrome is open. A reminder comes three days before the deadline, the day before and on the last day."
   },
   "messageNotifyDenied": {
     "message": "Chrome didn't allow notifications."
@@ -272,7 +272,7 @@
       }
     }
   },
-  "notificationReminder": {
+  "notificationSavedJob": {
     "message": "Saved job: $DAYS$",
     "placeholders": {
       "days": {
@@ -284,7 +284,7 @@
     "message": "No jobs are open right now."
   },
   "placeholderKeywords": {
-    "message": "e.g. informatika, vozač, pravnik"
+    "message": "e.g. informatika, inspektor, nabava"
   },
   "placeholderTowns": {
     "message": "e.g. Zagreb"
@@ -302,5 +302,106 @@
         "content": "$1"
       }
     }
+  },
+  "labelQualifications": {
+    "message": "Field of study"
+  },
+  "hintQualifications": {
+    "message": "A field of study or a school program, in Croatian. With none chosen, all count."
+  },
+  "placeholderQualifications": {
+    "message": "e.g. Pravo, Ekonomija, gimnazija"
+  },
+  "labelInternalAds": {
+    "message": "Internal vacancies"
+  },
+  "hintInternalAds": {
+    "message": "Only for permanent officials of the state and public services, cities, municipalities and counties."
+  },
+  "labelShowInternal": {
+    "message": "Show internal vacancies too"
+  },
+  "labelInternal": {
+    "message": "internal vacancy"
+  },
+  "positions_one": {
+    "message": "$COUNT$ position",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "positions_other": {
+    "message": "$COUNT$ positions",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "foundJobs_one": {
+    "message": "$COUNT$ job found",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "foundJobs_other": {
+    "message": "$COUNT$ jobs found",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageRemindersOff": {
+    "message": "Without notifications there are no reminders before the deadline."
+  },
+  "statusClosed": {
+    "message": "applications closed"
+  },
+  "statusRequirements": {
+    "message": "requirements being checked"
+  },
+  "statusRequirementsDone": {
+    "message": "requirements checked"
+  },
+  "statusTesting": {
+    "message": "testing under way"
+  },
+  "statusSpecificTesting": {
+    "message": "specific testing under way"
+  },
+  "statusSpecificTestingDone": {
+    "message": "specific testing finished"
+  },
+  "statusInterviews": {
+    "message": "interviews under way"
+  },
+  "statusInterviewsDone": {
+    "message": "interviews finished"
+  },
+  "statusDecision": {
+    "message": "decision made"
+  },
+  "statusCancelled": {
+    "message": "cancelled"
+  },
+  "hintLoadError": {
+    "message": "The list from selekcija.gov.hr didn't load. Check your connection or try again in a few minutes."
+  },
+  "buttonChangeSettings": {
+    "message": "Change the settings"
+  },
+  "buttonTurnOnNotifications": {
+    "message": "Turn on notifications"
+  },
+  "messageListOnly": {
+    "message": "Choose from the list that opens while you type."
+  },
+  "statusChoice": {
+    "message": "candidate chosen"
   }
 }

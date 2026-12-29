@@ -17,7 +17,7 @@ import {
 
 const ASSETS = resolve(import.meta.dirname, '../assets');
 const POPUP_HEIGHT = 600;
-const SETTINGS_HEIGHT = 548;
+const SETTINGS_HEIGHT = 640;
 const GROUND = {
   charcoal: '#1b1b1a',
   red: '#c20f1a',
@@ -27,9 +27,11 @@ const GROUND = {
 const SOURCE =
   '<p style="left: 72px; bottom: 44px; font-size: 18px; opacity: 0.8">Neslužbeno proširenje. Podaci: selekcija.gov.hr</p>';
 const PREFERENCES: IPreferences = {
-  keywords: ['informatika', 'inspektor'],
+  keywords: [],
   towns: ['Zagreb', 'Rijeka', 'Split'],
-  educationLevels: [],
+  educationLevels: ['master'],
+  qualifications: ['Pravo'],
+  showInternal: false,
   notify: true
 };
 
@@ -78,30 +80,54 @@ test('README and store images', async ({
     await canvas.screenshot({ path: resolve(ASSETS, path), scale: 'css' });
   };
 
-  server.serve(sampleJobs.map(createRecord));
+  const records = sampleJobs.map(createRecord);
+
+  server.serve(records);
   await setPreferences(PREFERENCES);
   await runBackgroundCheck();
 
   const popup = await openPopup();
   const title = popup.locator('.title', {
-    hasText: 'Informatički savjetnik'
+    hasText: 'Viši savjetnik - specijalist'
   });
   await expect(popup.locator('.matches .job').first()).toBeVisible();
   const matches = await capture(popup, title);
   const matchesDark = await capture(popup, title, 'dark');
-  const pay = await capture(popup, popup.locator('.matches .pay').nth(2));
+  const pay = await capture(popup, popup.locator('.matches .pay').nth(1));
 
-  await setPreferences({ ...PREFERENCES, keywords: ['informatika'] });
+  await setPreferences({
+    ...PREFERENCES,
+    keywords: ['informatika'],
+    educationLevels: [],
+    qualifications: []
+  });
   await popup.reload();
-  await popup.locator('.matches .star').first().click();
-  await popup
-    .locator('.job', { hasText: 'Voditelj' })
-    .first()
-    .locator('.star')
-    .click();
+
+  for (const title of ['Voditelj pododsjeka - I. vrste', 'Poreznik']) {
+    await popup
+      .locator('.others .job', { hasText: title })
+      .first()
+      .locator('.star')
+      .click();
+  }
+
   await expect(popup.locator('.saved .job')).toHaveCount(2);
+  await runBackgroundCheck();
+  server.serve(
+    records.map(record =>
+      record.RadnoMjestoNaziv === 'voditelj pododsjeka - I. vrste'
+        ? {
+            ...record,
+            StatusNaziv: 'Pozivanje kandidata i postupak testiranja u tijeku'
+          }
+        : record
+    )
+  );
+  await runBackgroundCheck();
+  await popup.reload();
+  await expect(popup.locator('.stage')).toBeVisible();
   await popup.evaluate(() => scrollTo(0, 0));
-  const saved = await capture(popup, popup.locator('.saved .note').first());
+  const saved = await capture(popup, popup.locator('.stage'));
 
   const settings = await extension.context.newPage();
   await settings.setViewportSize({
@@ -142,6 +168,7 @@ test('README and store images', async ({
     GROUND.charcoal,
     `${FLOOR}
      ${drawText('Vaš državni posao na vrhu', 'Petkom često izađe više od sto natječaja. Vi odmah vidite svoje.')}
+     <p style="left: 72px; top: 408px; font-size: 18px; opacity: 0.8">Neslužbeno proširenje. Podaci: selekcija.gov.hr</p>
      ${drawShot(matches, right)}
      ${drawLens(matches, right, { zoom: 1.9, radius: 182, angle: 52, shift: 40 })}`
   );
@@ -149,7 +176,7 @@ test('README and store images', async ({
     'store/2-placa.png',
     slide,
     GROUND.red,
-    `${drawText('Plaća u eurima, već izračunata', 'Službeni koeficijent puta službena osnovica, uz svaki natječaj.')}${SOURCE}
+    `${drawText('Bruto plaća uz svaki natječaj', 'Službeni koeficijent puta službena osnovica. Dodatak za staž nije uračunat.', { width: 490 })}${SOURCE}
      ${drawShot(pay, { ...right, left: 596 })}
      ${drawLens(pay, { ...right, left: 596 }, { zoom: 3.1, radius: 158, shift: -6 })}`
   );
@@ -157,7 +184,7 @@ test('README and store images', async ({
     'store/3-rokovi.png',
     slide,
     GROUND.green,
-    `${drawText('Podsjetnik prije roka', 'Označite natječaj zvjezdicom. Javimo Vam se tri dana prije roka i zadnji dan.')}${SOURCE}
+    `${drawText('Pratite natječaj do rješenja', 'Spremite ga zvjezdicom i nakon roka vidite dokle je postupak stigao. Uz uključene obavijesti stiže i podsjetnik prije roka.')}${SOURCE}
      ${drawShot(saved, right)}
      ${drawLens(saved, right, { zoom: 2.5, radius: 172, angle: 135, shift: 0 })}`
   );
@@ -171,12 +198,12 @@ test('README and store images', async ({
      <div class="badge" style="left: 1000px; top: 508px; width: 214px; height: 178px; border-radius: 46px; font-size: 138px; line-height: 176px">5</div>`
   );
   await draw(
-    'store/5-rijeci.png',
+    'store/5-struka.png',
     slide,
     GROUND.charcoal,
-    `${drawText('Razumije kako pišete', '„Informatika” pronalazi i „Informatički savjetnik”. Odmah vidite koliko ih je otvoreno.')}${SOURCE}
-     ${drawShot(settingsShot, { ...right, top: 126 })}
-     ${drawLens(settingsShot, { ...right, top: 126 }, { zoom: 2.5, radius: 158, angle: 135, shift: 24 })}`
+    `${drawText('Natječaji za Vašu struku', 'Odaberite struku, npr. Pravo ili Ekonomija. Odmah vidite koliko je takvih natječaja otvoreno.')}${SOURCE}
+     ${drawShot(settingsShot, { ...right, top: 80 })}
+     ${drawLens(settingsShot, { ...right, top: 80 }, { zoom: 2.5, radius: 158, angle: 135, shift: 24 })}`
   );
 
   await draw(

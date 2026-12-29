@@ -3,7 +3,7 @@
     "message": "hr"
   },
   "extensionName": {
-    "message": "Državni natječaji"
+    "message": "Državni natječaji: posao u državnoj službi"
   },
   "extensionDescription": {
     "message": "Neslužbeno proširenje koje izdvaja državne natječaje za Vas: posao, mjesto, plaća i rokovi."
@@ -17,7 +17,7 @@
     }
   },
   "messageLoading": {
-    "message": "Učitavam natječaje."
+    "message": "Natječaji se učitavaju."
   },
   "messageLoadError": {
     "message": "Natječaji trenutačno nisu dostupni"
@@ -29,7 +29,7 @@
     "message": "Postavke"
   },
   "messageSettingsIntro": {
-    "message": "Odaberite što tražite. Broj uz odabir kaže koliko je takvih natječaja sada otvoreno."
+    "message": "Natječaj je za Vas kad odgovara svakom polju koje ispunite. Unutar polja dovoljan je jedan odabir. Broj uz odabir pokazuje koliko je takvih natječaja sada otvoreno."
   },
   "labelTowns": {
     "message": "Mjesto rada"
@@ -53,16 +53,16 @@
     "message": "Četverogodišnja srednja škola (SSS)"
   },
   "educationBachelor": {
-    "message": "Prijediplomski ili stručni studij (VŠS)"
+    "message": "Prijediplomski studij, sveučilišni ili stručni (VŠS)"
   },
   "educationMaster": {
-    "message": "Diplomski studij (VSS)"
+    "message": "Diplomski studij, sveučilišni ili stručni (VSS)"
   },
   "labelKeywords": {
     "message": "Posao"
   },
   "hintKeywords": {
-    "message": "Zanimanje ili područje. Možete ih dodati više."
+    "message": "Riječ iz naziva radnog mjesta, odjela ili tijela. Možete dodati više riječi."
   },
   "buttonAdd": {
     "message": "Dodaj"
@@ -208,7 +208,7 @@
     "message": "zadnji dan za prijavu"
   },
   "hintNoPreferences": {
-    "message": "Odaberite posao, mjesto ili spremu. Natječaji za Vas bit će na vrhu."
+    "message": "Odaberite spremu, struku ili mjesto. Natječaji za Vas bit će na vrhu."
   },
   "buttonSetUp": {
     "message": "Postavi"
@@ -217,7 +217,7 @@
     "message": "Trenutačno nema natječaja za Vas"
   },
   "hintNoMatches": {
-    "message": "$PREFERENCES$. Novi obično izlaze petkom poslijepodne.",
+    "message": "Tražite: $PREFERENCES$. Novi natječaji obično izlaze petkom poslijepodne.",
     "placeholders": {
       "preferences": {
         "content": "$1"
@@ -257,7 +257,7 @@
     "message": "Traži"
   },
   "placeholderSearch": {
-    "message": "Naziv, tijelo ili mjesto"
+    "message": "Naziv, tijelo, odjel ili mjesto"
   },
   "messageNothingFound": {
     "message": "Nema natječaja za „$TEXT$”. Pokušajte s kraćom riječi.",
@@ -293,13 +293,13 @@
     "message": "Pokušaj ponovno"
   },
   "labelNotify": {
-    "message": "Javi mi nove natječaje i rokove spremljenih"
+    "message": "Javi mi nove natječaje za mene te rok i tijek spremljenih"
   },
   "labelNotifications": {
     "message": "Obavijesti"
   },
   "hintNotifications": {
-    "message": "Nove natječaje tražimo svaka tri sata dok je Chrome otvoren."
+    "message": "Provjera se pokreće svaka tri sata dok je Chrome otvoren. Podsjetnik stiže tri dana prije roka, dan prije i zadnji dan."
   },
   "messageNotifyDenied": {
     "message": "Chrome nije dopustio obavijesti."
@@ -312,7 +312,7 @@
       }
     }
   },
-  "notificationReminder": {
+  "notificationSavedJob": {
     "message": "Spremljeni natječaj: $DAYS$",
     "placeholders": {
       "days": {
@@ -324,7 +324,7 @@
     "message": "Trenutačno nema otvorenih natječaja."
   },
   "placeholderKeywords": {
-    "message": "npr. informatika, vozač, pravnik"
+    "message": "npr. informatika, inspektor, nabava"
   },
   "placeholderTowns": {
     "message": "npr. Zagreb"
@@ -342,5 +342,122 @@
         "content": "$1"
       }
     }
+  },
+  "labelQualifications": {
+    "message": "Struka"
+  },
+  "hintQualifications": {
+    "message": "Polje studija ili srednjoškolska struka. Bez odabira vrijede sve."
+  },
+  "placeholderQualifications": {
+    "message": "npr. Pravo, Ekonomija, gimnazija"
+  },
+  "labelInternalAds": {
+    "message": "Interni oglasi"
+  },
+  "hintInternalAds": {
+    "message": "Na njih se mogu prijaviti samo službenici zaposleni na neodređeno u državnoj ili javnoj službi, gradu, općini ili županiji."
+  },
+  "labelShowInternal": {
+    "message": "Prikaži i interne oglase"
+  },
+  "labelInternal": {
+    "message": "interni oglas"
+  },
+  "positions_one": {
+    "message": "$COUNT$ izvršitelj",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "positions_few": {
+    "message": "$COUNT$ izvršitelja",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "positions_other": {
+    "message": "$COUNT$ izvršitelja",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "foundJobs_one": {
+    "message": "$COUNT$ pronađeni natječaj",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "foundJobs_few": {
+    "message": "$COUNT$ pronađena natječaja",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "foundJobs_other": {
+    "message": "$COUNT$ pronađenih natječaja",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "messageRemindersOff": {
+    "message": "Bez obavijesti nema podsjetnika prije roka."
+  },
+  "statusClosed": {
+    "message": "prijave su zatvorene"
+  },
+  "statusRequirements": {
+    "message": "provjera uvjeta u tijeku"
+  },
+  "statusRequirementsDone": {
+    "message": "provjera uvjeta završena"
+  },
+  "statusTesting": {
+    "message": "testiranje u tijeku"
+  },
+  "statusSpecificTesting": {
+    "message": "specifično testiranje u tijeku"
+  },
+  "statusSpecificTestingDone": {
+    "message": "specifično testiranje završeno"
+  },
+  "statusInterviews": {
+    "message": "intervjui u tijeku"
+  },
+  "statusInterviewsDone": {
+    "message": "intervjui završeni"
+  },
+  "statusDecision": {
+    "message": "rješenje doneseno"
+  },
+  "statusCancelled": {
+    "message": "obustavljen"
+  },
+  "hintLoadError": {
+    "message": "Popis sa stranice selekcija.gov.hr nije se učitao. Provjerite vezu ili pokušajte ponovno za nekoliko minuta."
+  },
+  "buttonChangeSettings": {
+    "message": "Promijeni postavke"
+  },
+  "buttonTurnOnNotifications": {
+    "message": "Uključi obavijesti"
+  },
+  "messageListOnly": {
+    "message": "Odaberite struku s popisa koji se otvara dok pišete."
+  },
+  "statusChoice": {
+    "message": "odluka o izboru donesena"
   }
 }

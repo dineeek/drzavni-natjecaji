@@ -1,5 +1,10 @@
 import type { IJob } from '../models/job.model';
 import { getDaysLeft } from './dates';
+import {
+  describeStatus,
+  isNotifiedStatus,
+  type JobStatuses
+} from './job-statuses';
 import { localize, localizeCount } from './localize';
 import { loadPreferences } from './preferences';
 import { loadSavedJobs, storeSavedJob } from './saved-jobs';
@@ -52,21 +57,45 @@ export async function notifyNewMatches(newMatches: IJob[]): Promise<void> {
   );
 }
 
+export async function notifyStatusChanges(
+  changedJobs: IJob[],
+  statuses: JobStatuses
+): Promise<void> {
+  if (!(await canNotify())) {
+    return;
+  }
+
+  for (const job of changedJobs) {
+    const status = statuses[job.code];
+
+    if (isNotifiedStatus(status)) {
+      await showNotification(
+        job.url,
+        localize('notificationSavedJob', describeStatus(status)),
+        describeJob(job)
+      );
+    }
+  }
+}
+
 export async function notifyReminders(
   openJobs: IJob[],
   today: string
 ): Promise<void> {
-  const isAllowed = await canNotify();
+  if (!(await canNotify())) {
+    return;
+  }
+
   const openCodes = new Set(openJobs.map(job => job.code));
   const dueJobs = (await loadSavedJobs()).filter(({ reminders }) =>
     reminders.some(day => day <= today)
   );
 
   for (const { job, reminders } of dueJobs) {
-    if (isAllowed && openCodes.has(job.code) && job.deadline >= today) {
+    if (openCodes.has(job.code) && job.deadline >= today) {
       await showNotification(
         job.url,
-        localize('notificationReminder', describeDaysLeft(job.deadline, today)),
+        localize('notificationSavedJob', describeDaysLeft(job.deadline, today)),
         describeJob(job)
       );
     }

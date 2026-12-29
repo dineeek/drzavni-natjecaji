@@ -1,0 +1,380 @@
+{
+  "Arheologija": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": [
+      "3A59CC14-2177-461B-AAAD-930C18272BFF",
+      "E16B58E0-2B1D-4492-8910-95F78E671E15",
+      "377C4EE7-0076-4B32-BDEF-9F3534E89614"
+    ]
+  },
+  "Arhitektura i urbanizam": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "17CF3074-DA2C-4330-802F-D81D86F2496A"
+    ]
+  },
+  "Biologija": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "E3C89B74-31F8-4988-8085-6BB708995AED"
+    ]
+  },
+  "Biotehnologija": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": [
+      "6F4D8DFC-1BF6-490B-9A9D-A7CDEDD7AE90"
+    ]
+  },
+  "Brodogradnja": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "7DD25D0E-BB2A-4D24-916F-7AFFCE2F690A",
+      "E5700160-24CB-4804-A285-1C6E176C0779"
+    ]
+  },
+  "Demografija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "03AD577F-FB1F-452F-9958-C4D125355A56"
+    ]
+  },
+  "Dentalna medicina": {
+    "area": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "codes": [
+      "EBE0198F-DD4B-4E75-840E-208377C56260"
+    ]
+  },
+  "Drvna tehnologija": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": [
+      "01F5C269-15A0-4591-A23C-607A13176FF5"
+    ]
+  },
+  "Edukacijsko-rehabilitacijske znanosti": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "65467994-0287-4BC6-9D52-A27E4341F42D"
+    ]
+  },
+  "Ekonomija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D"
+    ]
+  },
+  "Elektrotehnika": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "C465D9B7-C4DF-4685-ADDF-21C3322F0DAB"
+    ]
+  },
+  "Etnologija i antropologija": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": [
+      "17A6E95F-F5DD-4364-9B5B-5336CA5B4772"
+    ]
+  },
+  "Farmacija": {
+    "area": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "codes": [
+      "3DD17E33-DFB9-4ECE-924C-540744DFF87D"
+    ]
+  },
+  "Filologija": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": [
+      "BBC57A78-C5FD-4E77-98EA-9A80CE6D6A35"
+    ]
+  },
+  "Filozofija": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": []
+  },
+  "Fizika": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "4F511AAC-90FD-4FED-8591-0E4A15195C81"
+    ]
+  },
+  "Geodezija": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "7326D12F-8C84-43DF-B0B1-99A0EBD1CD3B"
+    ]
+  },
+  "Geofizika": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "E749DDA3-0341-4241-8C27-E83C95F24B5B"
+    ]
+  },
+  "Geografija": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "09129581-340C-4353-945B-8A1353C607B7"
+    ]
+  },
+  "Geologija": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "2B984BAD-68B2-4A74-8539-E0E16921D6A7"
+    ]
+  },
+  "Građevinarstvo": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D"
+    ]
+  },
+  "Grafička tehnologija": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "73A42F46-AB21-4527-A1A7-CE0024AB52A7"
+    ]
+  },
+  "Informacijske znanosti": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "E36DC569-192C-487F-9410-EF5EF212E792"
+    ]
+  },
+  "Interdisciplinarne biotehničke znanosti": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": []
+  },
+  "Interdisciplinarne humanističke znanosti": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": []
+  },
+  "Interdisciplinarne prirodne znanosti": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "63F3F31D-0608-4070-80A8-28D97374BBAA"
+    ]
+  },
+  "Interdisciplinarne tehničke znanosti": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "1AAD47D7-2265-487C-B65F-E76F0CA5BFC2"
+    ]
+  },
+  "Javna uprava": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "208D55A4-E666-4CE6-A7A1-A434C26A6708"
+    ]
+  },
+  "Javno zdravstvo i zdravstvena zaštita": {
+    "area": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "codes": [
+      "5EDB66D4-7F8A-4D60-A2F7-C654722E2361"
+    ]
+  },
+  "Kemija": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "38847052-715B-495B-90DB-9BA5189D49FA"
+    ]
+  },
+  "Kemijsko inženjerstvo": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "00C360C3-C796-4F6A-87BB-2D170D4138B8"
+    ]
+  },
+  "Kineziologija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "6AFF0503-2CAD-4D22-983C-49D96B3B510C"
+    ]
+  },
+  "Kliničke medicinske znanosti": {
+    "area": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "codes": [
+      "39711A2A-D45E-4D05-B862-24E4924F0C5B"
+    ]
+  },
+  "Komunikacijske znanosti": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "54B391B0-D56B-4BF0-B243-8723608B52DD"
+    ]
+  },
+  "Kroatologija": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": []
+  },
+  "Logopedija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "EBB98D31-6D3E-4908-800C-476F195C8C09"
+    ]
+  },
+  "Matematika": {
+    "area": "F6584E1A-222F-471E-8CF2-C297AB69601C",
+    "codes": [
+      "B2CBD920-AAC4-4FB4-A1D4-F30DB6D931EE"
+    ]
+  },
+  "Metalurgija": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "7DD25D0E-BB2A-4D24-916F-7AFFCE2F690A",
+      "E5700160-24CB-4804-A285-1C6E176C0779"
+    ]
+  },
+  "Nutricionizam": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": [
+      "E291001F-7C9B-4DA1-AC58-E280CE2D3F42"
+    ]
+  },
+  "Pedagogija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "E85B3D05-60C1-4CAB-9FE2-A11A1AE4C8C6"
+    ]
+  },
+  "Politologija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "F05375D7-2EEB-48A5-97F7-AA7E49D02888"
+    ]
+  },
+  "Poljoprivreda": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": [
+      "8899805B-A35C-4B9B-A2C4-A2E94B29ED0A"
+    ]
+  },
+  "Povijest": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": [
+      "3A59CC14-2177-461B-AAAD-930C18272BFF",
+      "E16B58E0-2B1D-4492-8910-95F78E671E15",
+      "377C4EE7-0076-4B32-BDEF-9F3534E89614"
+    ]
+  },
+  "Povijest umjetnosti": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": [
+      "3A59CC14-2177-461B-AAAD-930C18272BFF",
+      "E16B58E0-2B1D-4492-8910-95F78E671E15",
+      "377C4EE7-0076-4B32-BDEF-9F3534E89614"
+    ]
+  },
+  "Pravo": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB"
+    ]
+  },
+  "Prehrambena tehnologija": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": [
+      "70426E0E-FDB0-457C-99EA-CB1677965F62"
+    ]
+  },
+  "Projektni menadžment": {
+    "area": "4E42048A-36B0-4E63-8557-6D65A5A0715A",
+    "codes": [
+      "18ED1849-0F28-4A61-B980-7DE3F4B2B6FE"
+    ]
+  },
+  "Psihologija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "D3E71CA4-11B7-4E42-A21B-261C47AEC670"
+    ]
+  },
+  "Računarstvo": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "2C4BF509-AD5B-4D24-A096-2DE47BC95EF4"
+    ]
+  },
+  "Religijske znanosti": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": []
+  },
+  "Rudarstvo, nafta i geološko inženjerstvo": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "69E90F6C-487D-44EC-A6E0-B246D49D8FE2"
+    ]
+  },
+  "Sigurnosne i obrambene znanosti": {
+    "area": "4E42048A-36B0-4E63-8557-6D65A5A0715A",
+    "codes": [
+      "FE336CF0-90E5-414A-B19F-67CEAE047764"
+    ]
+  },
+  "Socijalne djelatnosti": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "B68DE239-6041-4A53-A1CA-17C93325D6D9"
+    ]
+  },
+  "Sociologija": {
+    "area": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "codes": [
+      "50A2C4F0-7397-4E1D-ADA3-48C6612DC084"
+    ]
+  },
+  "Strojarstvo": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "F8543709-B546-44EB-B794-10B717396B77"
+    ]
+  },
+  "Šumarstvo": {
+    "area": "B20438B6-6C02-403F-AFAA-C4D07136BC67",
+    "codes": [
+      "1C17D5A1-E242-4877-9A24-193613113406"
+    ]
+  },
+  "Tehnologija prometa i transport": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "7678D1CA-05A4-4E3B-9CC8-C234195ADBC7"
+    ]
+  },
+  "Tekstilna tehnologija": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "74EE3164-8B52-44C3-BCCD-266F326F1A1D"
+    ]
+  },
+  "Temeljne medicinske znanosti": {
+    "area": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "codes": [
+      "FC5AABE5-3F81-40B7-980F-79AE78A416F2"
+    ]
+  },
+  "Temeljne tehničke znanosti": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "D6039373-AE0F-40E1-9FDE-1FFECD72B05A"
+    ]
+  },
+  "Teologija": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": []
+  },
+  "Veterinarska medicina": {
+    "area": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "codes": [
+      "6614D940-E6F2-462A-80B0-A68BF49A0325"
+    ]
+  },
+  "Znanost o umjetnosti": {
+    "area": "694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "codes": []
+  },
+  "Zrakoplovstvo, raketna i svemirska tehnika": {
+    "area": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "codes": [
+      "E1CB5172-E112-4799-8D18-CBC79AD5E9EA"
+    ]
+  }
+}

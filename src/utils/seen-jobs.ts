@@ -1,6 +1,6 @@
 import type { IJob } from '../models/job.model';
 
-const SEEN_CODES_KEY = 'seen_codes';
+export const SEEN_CODES_KEY = 'seen_codes';
 
 export async function loadSeenCodes(): Promise<string[]> {
   const stored = await chrome.storage.local.get<{

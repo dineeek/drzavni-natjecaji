@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { IJob, IJobCache, ISavedJob } from '../models/job.model';
 import type { IPreferences } from '../models/preferences.model';
-import { updateBadge } from '../utils/badge';
 import { getToday } from '../utils/dates';
 import { isCacheFresh, loadJobCache, refreshJobs } from '../utils/job-cache';
-import { isMatch } from '../utils/match-job';
+import { type JobStatuses, loadJobStatuses } from '../utils/job-statuses';
+import { filterOpenJobs, isMatch } from '../utils/match-job';
 import { canNotify } from '../utils/notifications';
 import { loadPreferences } from '../utils/preferences';
 import {
@@ -17,8 +17,10 @@ import { markSeen } from '../utils/seen-jobs';
 
 interface IJobView {
   openJobs: IJob[];
+  openCodes: Set<string>;
   matches: IJob[];
   preferences: IPreferences;
+  statuses: JobStatuses;
   canRemind: boolean;
   payBase: number;
   fetchedAt: number;
@@ -27,12 +29,16 @@ interface IJobView {
 async function createView(cache: IJobCache): Promise<IJobView> {
   const preferences = await loadPreferences();
   const today = getToday();
-  const openJobs = cache.jobs.filter(job => job.deadline >= today);
+  const openJobs = filterOpenJobs(cache.jobs, preferences, today);
 
   return {
     openJobs,
+    openCodes: new Set(
+      cache.jobs.filter(job => job.deadline >= today).map(job => job.code)
+    ),
     matches: openJobs.filter(job => isMatch(job, preferences)),
     preferences,
+    statuses: await loadJobStatuses(),
     canRemind: await canNotify(),
     payBase: cache.payBase,
     fetchedAt: cache.fetchedAt
@@ -44,6 +50,7 @@ export function useJobs() {
   const [newCodes, setNewCodes] = useState<string[]>([]);
   const [savedJobs, setSavedJobs] = useState<ISavedJob[]>([]);
   const [hasFailed, setHasFailed] = useState(false);
+  const [hasSaveFailed, setHasSaveFailed] = useState(false);
   const [loadCount, setLoadCount] = useState(1);
 
   useEffect(() => {
@@ -53,7 +60,6 @@ export function useJobs() {
 
       setNewCodes(codes => [...codes, ...unseenCodes]);
       setView(newView);
-      await updateBadge();
     };
 
     const load = async () => {
@@ -83,17 +89,31 @@ export function useJobs() {
   };
 
   const toggleSaved = async (job: IJob): Promise<void> => {
-    if (savedJobs.some(saved => saved.job.code === job.code)) {
-      await removeSavedJob(job);
-    } else {
-      await storeSavedJob({
-        job,
-        reminders: getReminders(job.deadline, getToday())
-      });
+    try {
+      if (savedJobs.some(saved => saved.job.code === job.code)) {
+        await removeSavedJob(job);
+      } else {
+        await storeSavedJob({
+          job,
+          reminders: getReminders(job.deadline, getToday())
+        });
+      }
+
+      setHasSaveFailed(false);
+    } catch {
+      setHasSaveFailed(true);
     }
 
     setSavedJobs(await loadSavedJobs());
   };
 
-  return { view, newCodes, savedJobs, hasFailed, retry, toggleSaved };
+  return {
+    view,
+    newCodes,
+    savedJobs,
+    hasFailed,
+    hasSaveFailed,
+    retry,
+    toggleSaved
+  };
 }

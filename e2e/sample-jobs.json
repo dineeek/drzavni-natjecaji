@@ -9,7 +9,11 @@
     "Koeficijent": 1.5,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "ekonomske, informatičke, elektrotehničke ili druge tehničke struke, ili gimnazija ",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3688",
@@ -21,7 +25,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "69E90F6C-487D-44EC-A6E0-B246D49D8FE2",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3626",
@@ -33,7 +41,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "69E90F6C-487D-44EC-A6E0-B246D49D8FE2",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3630",
@@ -45,7 +57,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "F8543709-B546-44EB-B794-10B717396B77",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3603",
@@ -57,7 +73,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391,F6584E1A-222F-471E-8CF2-C297AB69601C,694F6AF7-F3CC-4761-83DE-E8AD1EC765C1,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "174/N/26/3660",
@@ -69,7 +89,11 @@
     "Koeficijent": 1.8,
     "JeVjezbenik": true,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4526/N/26/3661",
@@ -81,7 +105,11 @@
     "Koeficijent": 1.95,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "208D55A4-E666-4CE6-A7A1-A434C26A6708,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20181/N/26/3654",
@@ -93,7 +121,11 @@
     "Koeficijent": 1.85,
     "JeVjezbenik": true,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "3718/N/26/3665",
@@ -105,7 +137,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": true,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "Upravna, ekonomska ili birotehnička struka ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "6120/N/26/3668",
@@ -117,7 +153,11 @@
     "Koeficijent": 1.43,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "geodetske struke",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3669",
@@ -129,7 +169,11 @@
     "Koeficijent": 2.1,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3679",
@@ -141,7 +185,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "47B5F7E5-0F11-47A0-9E73-B25FDB150D42",
+    "Polje": "6614D940-E6F2-462A-80B0-A68BF49A0325",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20181/N/26/3673",
@@ -153,7 +201,11 @@
     "Koeficijent": 1.85,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "6179/N/26/3676",
@@ -165,7 +217,11 @@
     "Koeficijent": 2.1,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "E36DC569-192C-487F-9410-EF5EF212E792,E36DC569-192C-487F-9410-EF5EF212E792,E36DC569-192C-487F-9410-EF5EF212E792",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20157/N/26/3685",
@@ -177,7 +233,11 @@
     "Koeficijent": 2.5,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "47199/N/26/3710",
@@ -189,7 +249,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": true,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, birotehničke ili ekonomske struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20157/N/26/3711",
@@ -201,7 +265,11 @@
     "Koeficijent": 1.25,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": " tehničke ili ekonomske struke ili završena obrtnička škola za strojarsko ili elektrostrojarsko zanimanje",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20157/N/26/3713",
@@ -213,7 +281,11 @@
     "Koeficijent": 2.35,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "47061/N/26/3694",
@@ -225,7 +297,11 @@
     "Koeficijent": 2.1,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D,17CF3074-DA2C-4330-802F-D81D86F2496A,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,208D55A4-E666-4CE6-A7A1-A434C26A6708",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "47053/N/26/3695",
@@ -237,7 +313,11 @@
     "Koeficijent": 1.43,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "Završena srednja škola, gimnazija,  strukovna ili umjetnička škola",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4446/N/26/3690",
@@ -249,7 +329,11 @@
     "Koeficijent": 1.85,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3700",
@@ -261,7 +345,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,47B5F7E5-0F11-47A0-9E73-B25FDB150D42,F6584E1A-222F-471E-8CF2-C297AB69601C,F6584E1A-222F-471E-8CF2-C297AB69601C,B20438B6-6C02-403F-AFAA-C4D07136BC67,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D,00C360C3-C796-4F6A-87BB-2D170D4138B8,C465D9B7-C4DF-4685-ADDF-21C3322F0DAB,F8543709-B546-44EB-B794-10B717396B77,5EDB66D4-7F8A-4D60-A2F7-C654722E2361,4F511AAC-90FD-4FED-8591-0E4A15195C81,38847052-715B-495B-90DB-9BA5189D49FA,01F5C269-15A0-4591-A23C-607A13176FF5,7DD25D0E-BB2A-4D24-916F-7AFFCE2F690A,1AAD47D7-2265-487C-B65F-E76F0CA5BFC2,74EE3164-8B52-44C3-BCCD-266F326F1A1D,69E90F6C-487D-44EC-A6E0-B246D49D8FE2,E5700160-24CB-4804-A285-1C6E176C0779,73A42F46-AB21-4527-A1A7-CE0024AB52A7",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3704",
@@ -273,7 +361,11 @@
     "Koeficijent": 1.43,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "društvene ili  tehničke ili prirodne struke ili gimnazija ",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20157/N/26/3705",
@@ -285,7 +377,11 @@
     "Koeficijent": 2.9,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20181/N/26/3637",
@@ -297,7 +393,11 @@
     "Koeficijent": 1.45,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "gimnazija, ekonomske ili upravne struke\n\n\n\n",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "713/N/26/3638",
@@ -309,7 +409,11 @@
     "Koeficijent": 1.45,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "gimnazija ili srednja strukovna škola",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "47061/N/26/3643",
@@ -321,7 +425,11 @@
     "Koeficijent": 1.95,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "208D55A4-E666-4CE6-A7A1-A434C26A6708,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "47037/N/26/3644",
@@ -333,7 +441,11 @@
     "Koeficijent": 1.8,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D,208D55A4-E666-4CE6-A7A1-A434C26A6708,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3646",
@@ -345,7 +457,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D,17CF3074-DA2C-4330-802F-D81D86F2496A,3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3647",
@@ -357,7 +473,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3650",
@@ -369,7 +489,11 @@
     "Koeficijent": 1.8,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,02DEFF29-EC10-4EAB-AC83-A7CF2982B391",
+    "Polje": "3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D,17CF3074-DA2C-4330-802F-D81D86F2496A,3AC5F0F0-A482-4F85-9CB3-C6ED11B5B52D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "54173/N/26/3651",
@@ -381,7 +505,11 @@
     "Koeficijent": 2.35,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "3507/N/26/3652",
@@ -393,7 +521,11 @@
     "Koeficijent": 1.42,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske ili birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3629",
@@ -405,7 +537,11 @@
     "Koeficijent": 1.95,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "23649/N/26/3581",
@@ -417,7 +553,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": true,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske ili birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "47053/N/26/3582",
@@ -429,7 +569,11 @@
     "Koeficijent": 1.95,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "02DEFF29-EC10-4EAB-AC83-A7CF2982B391,F6584E1A-222F-471E-8CF2-C297AB69601C,B20438B6-6C02-403F-AFAA-C4D07136BC67,3176A070-2203-4A9F-BAAE-1FB0CE17B39C,694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4817/N/26/3583",
@@ -441,7 +585,11 @@
     "Koeficijent": 2.7,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4817/N/26/3584",
@@ -453,7 +601,11 @@
     "Koeficijent": 2.5,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 2
   },
   {
     "SifraNatjecaja": "20735/N/26/3588",
@@ -465,7 +617,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravna, ekonomska ili birotehnička struka ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 7
   },
   {
     "SifraNatjecaja": "4817/N/26/3589",
@@ -477,7 +633,11 @@
     "Koeficijent": 2.3,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20181/N/26/3594",
@@ -489,7 +649,11 @@
     "Koeficijent": 1.95,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "42928/N/26/3597",
@@ -501,7 +665,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": true,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske ili birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "48785/N/26/3608",
@@ -513,7 +681,11 @@
     "Koeficijent": 1.42,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "Upravna, ekonomska ili birotehnička struka ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50709/N/26/3605",
@@ -525,7 +697,11 @@
     "Koeficijent": 2.05,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "50547/N/26/3663",
@@ -537,7 +713,11 @@
     "Koeficijent": 1.45,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "društvene ili geodetske struke",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "756/N/26/3709",
@@ -549,7 +729,11 @@
     "Koeficijent": 2.1,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "713/N/26/3624",
@@ -561,7 +745,11 @@
     "Koeficijent": 1.43,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "gimnazija ili srednja strukovna škola ",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "3540/N/26/3693",
@@ -573,7 +761,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "Upravna, ekonomska ili birotehnička struka ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "713/N/26/3674",
@@ -585,7 +777,11 @@
     "Koeficijent": 1.43,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "gimnazija ili srednja strukovna škola ",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "21004/N/26/3606",
@@ -597,7 +793,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravna, ekonomska ili birotehnička struka ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "3540/N/26/3614",
@@ -609,7 +809,11 @@
     "Koeficijent": 1.75,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "42910/N/26/3591",
@@ -621,7 +825,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske ili birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 2
   },
   {
     "SifraNatjecaja": "23649/N/26/3595",
@@ -633,7 +841,11 @@
     "Koeficijent": 2.1,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "208D55A4-E666-4CE6-A7A1-A434C26A6708,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB,BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "20181/N/26/3681",
@@ -645,7 +857,11 @@
     "Koeficijent": 1.95,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,3176A070-2203-4A9F-BAAE-1FB0CE17B39C",
+    "Polje": "BB9FAEAF-F7EF-46CD-A9EF-4235EB07198D,AEE4FC64-3ED2-437C-8EB3-633BFDE6DCEB",
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "3507/N/26/3585",
@@ -657,7 +873,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske ili birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4253/N/26/3609",
@@ -669,7 +889,11 @@
     "Koeficijent": 1.25,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "tehničke, elektrotehničke, prometne ili druge odgovarajuće struke",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4307/N/26/3703",
@@ -681,7 +905,11 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravna, ekonomska ili birotehnička struka ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 2
   },
   {
     "SifraNatjecaja": "50491/N/26/3662",
@@ -693,7 +921,11 @@
     "Koeficijent": 1.42,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 5
+    "daysLeft": 5,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske, birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "756/N/26/3587",
@@ -705,7 +937,11 @@
     "Koeficijent": 1.8,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": "3176A070-2203-4A9F-BAAE-1FB0CE17B39C,02DEFF29-EC10-4EAB-AC83-A7CF2982B391,694F6AF7-F3CC-4761-83DE-E8AD1EC765C1",
+    "Polje": null,
+    "Zanimanje": null,
+    "TrazeniBrojIzvrsitelja": 1
   },
   {
     "SifraNatjecaja": "4892/N/26/3598",
@@ -717,6 +953,10 @@
     "Koeficijent": 1.44,
     "JeVjezbenik": false,
     "VrstaRadnogOdnosa": "Neodređeno",
-    "daysLeft": 12
+    "daysLeft": 12,
+    "Podrucje": null,
+    "Polje": null,
+    "Zanimanje": "upravne, ekonomske ili birotehničke struke ili gimnazija",
+    "TrazeniBrojIzvrsitelja": 1
   }
 ]
