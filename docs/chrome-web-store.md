@@ -22,7 +22,10 @@ the publisher. Fix it, raise the version and upload a new zip.
 1. Build and zip it as described in the README under Release.
 2. In the dashboard, open the item, then Package, and upload the new zip.
 3. Compare the listing with this file and replace the images that changed.
-4. Submit it for review. People keep the old version until Google approves the new
+4. With the first version after 1.0.0, set the homepage URL and the official URL
+   to `https://dineeek.dev`, as on HEP bez struje. The store page of 1.0.0 shows no
+   website.
+5. Submit it for review. People keep the old version until Google approves the new
    one.
 
 A new permission needs its own explanation under Privacy practices. Chrome can
@@ -34,7 +37,7 @@ make a new one optional, as `notifications` is.
 - **Language:** Croatian first, then add English
 - **Category:** Tools
 - **Store icon:** `public/icons/icon128.png`
-- **Homepage URL:** `https://github.com/dineeek/drzavni-natjecaji`
+- **Homepage URL:** `https://dineeek.dev`, from the next version on
 - **Support URL:** `https://github.com/dineeek/drzavni-natjecaji/issues`
 
 The title and the summary come from the extension itself.
