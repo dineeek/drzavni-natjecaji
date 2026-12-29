@@ -2,7 +2,7 @@
 
 **Državni natječaji**, a Chrome extension
 
-*Last updated: December 28, 2026*
+*Last updated: December 29, 2026*
 
 ## Data collection
 
@@ -11,22 +11,31 @@ server, no analytics and no ads.
 
 ## Data storage
 
-Your settings (job, places, education levels, notifications) and your saved jobs
-are kept in Chrome's synced storage. If you use Chrome sync, Google syncs them
-between your computers. The last list of open jobs, and which of them you have
-seen, stay on your device. The developer receives none of this.
+Your settings (education levels, fields of study, places, keywords, internal
+vacancies, notifications) and your saved jobs are kept in Chrome's synced storage. If
+you use Chrome sync, Google syncs them between your computers. The last list of
+open jobs, which of them you have seen, and the stage of your saved jobs stay on
+your device. The developer receives none of this.
 
 ## Network requests
 
-The extension reads public job notices from `selekcija.gov.hr` every three hours
-and when you open it with a list older than 15 minutes. The requests don't
-contain your settings. Your jobs are picked out on your device. A click on a job
-opens its page on `selekcija.gov.hr`, where the privacy rules of that site apply.
+The extension reads public job notices from `selekcija.gov.hr` after it is installed
+or updated, when Chrome starts, every three hours while Chrome is open, and when you
+open the extension and its list is missing or older than 15 minutes.
+
+These requests are the same for everyone. They don't contain your settings, and your
+jobs are picked out on your device. To show the stage of a saved job after it closes,
+the extension asks once a day for all jobs with the same deadline. That request
+contains the date of the deadline, not the job.
+
+A click on a job opens its page on `selekcija.gov.hr`, where the privacy rules of
+that site apply.
 
 ## Notifications
 
-Notifications are off until you switch them on. Chrome asks for your permission
-at that moment, and switching them off removes it.
+Notifications are off until you switch them on. Chrome asks for your permission the
+first time. Switching them off takes the permission away from the extension. If you
+switch them on again, Chrome usually doesn't ask a second time.
 
 ## Changes
 
@@ -43,7 +52,7 @@ Open an issue at
 
 **Državni natječaji**, proširenje za Chrome
 
-*Zadnja izmjena: 28. prosinca 2026.*
+*Zadnja izmjena: 29. prosinca 2026.*
 
 ## Prikupljanje podataka
 
@@ -52,23 +61,31 @@ poslužitelj, analitiku ni oglase.
 
 ## Spremanje podataka
 
-Vaše postavke (posao, mjesta, stručna sprema, obavijesti) i spremljeni natječaji
-čuvaju se u sinkroniziranoj pohrani Chromea. Ako koristite sinkronizaciju, Google
-ih prenosi između Vaših računala. Zadnji popis otvorenih natječaja i podatak o
-tome koje ste vidjeli ostaju na Vašem uređaju. Autor proširenja ništa od toga ne
-prima.
+Vaše postavke (stručna sprema, struka, mjesta, posao, interni oglasi, obavijesti)
+i spremljeni natječaji čuvaju se u sinkroniziranoj pohrani Chromea. Ako koristite
+sinkronizaciju, Google ih prenosi između Vaših računala. Zadnji popis otvorenih
+natječaja, podatak o tome koje ste vidjeli i faza spremljenih natječaja ostaju na
+Vašem uređaju. Autor proširenja ništa od toga ne prima.
 
 ## Mrežni zahtjevi
 
-Proširenje čita javne natječaje sa stranice `selekcija.gov.hr` svaka tri sata te
-kad ga otvorite, a popis je stariji od 15 minuta. Zahtjevi ne sadrže Vaše
-postavke. Natječaji za Vas izdvajaju se na Vašem uređaju. Klik na natječaj otvara
-stranicu `selekcija.gov.hr`, gdje vrijede njezina pravila o privatnosti.
+Proširenje čita javne natječaje sa stranice `selekcija.gov.hr` nakon instalacije ili
+nadogradnje, pri pokretanju Chromea, svaka tri sata dok je Chrome otvoren te kad
+otvorite proširenje ako popisa nema ili je stariji od 15 minuta.
+
+Ti su zahtjevi jednaki za sve. Ne sadrže Vaše postavke, a natječaji za Vas izdvajaju
+se na Vašem uređaju. Da bi prikazalo fazu spremljenog natječaja nakon zatvaranja,
+proširenje jednom na dan traži sve natječaje s istim rokom. Taj zahtjev sadrži datum
+roka, a ne natječaj.
+
+Klik na natječaj otvara stranicu `selekcija.gov.hr`, gdje vrijede njezina pravila o
+privatnosti.
 
 ## Obavijesti
 
-Obavijesti su isključene dok ih sami ne uključite. Chrome Vas tada pita za
-dopuštenje, a isključivanjem se ono uklanja.
+Obavijesti su isključene dok ih sami ne uključite. Chrome Vas prvi put pita za
+dopuštenje. Kad ih isključite, proširenje gubi dopuštenje. Ako ih ponovno uključite,
+Chrome Vas obično više ne pita.
 
 ## Izmjene
 
@@ -76,5 +93,5 @@ Izmjena ovih pravila bit će objavljena ovdje, s novim datumom.
 
 ## Kontakt
 
-Otvorite prijavu na
+Problem ili pitanje prijavite na
 [github.com/dineeek/drzavni-natjecaji](https://github.com/dineeek/drzavni-natjecaji/issues).
