@@ -9,7 +9,7 @@ Copy each block into the field with the same name in the
 |-|-|
 | Item ID | `ecgpbbgkegbikflfbhamkdcehnkbgnhf` |
 | Version 1.0.0 | submitted on December 28, 2026, live since December 29, 2026 |
-| Version 1.1.0 | ready to upload, not submitted yet |
+| Version 1.1.0 | submitted on December 29, 2026, waiting for review |
 | After approval | Google publishes it without another click |
 
 The store page of an item in review redirects to an address with `empty-title`
@@ -26,16 +26,8 @@ the publisher. Fix it, raise the version and upload a new zip.
 4. Submit it for review. People keep the old version until Google approves the new
    one.
 
-For 1.1.0:
-
-- Replace both descriptions, all screenshots except number 4, and the marquee
-  tile. Screenshot 5 has a new file.
-- Replace the single purpose and the texts for `storage`, `alarms`,
-  `notifications` and the host permission.
-- The title now says more than the name. The store reads it from the package.
-- Set the homepage URL and the official URL to `https://dineeek.dev`, as on HEP bez
-  struje. The store page of 1.0.0 shows no website.
-- There is no new permission, so Chrome updates people without asking them.
+The English listing has no images of its own and shows the Croatian ones. After you remove
+a screenshot, the others keep their old numbers until the page reloads.
 
 A new permission needs its own explanation under Privacy practices. Chrome can
 also switch the extension off until people accept a permission with a warning, so
@@ -46,7 +38,7 @@ make a new one optional, as `notifications` is.
 - **Language:** Croatian first, then add English
 - **Category:** Tools
 - **Store icon:** `public/icons/icon128.png`
-- **Homepage URL:** `https://dineeek.dev`, from 1.1.0 on
+- **Homepage URL and official URL:** `https://dineeek.dev`
 - **Support URL:** `https://github.com/dineeek/drzavni-natjecaji/issues`
 
 The title and the summary come from the extension itself.
