@@ -8,18 +8,11 @@ Copy each block into the field with the same name in the
 | | |
 |-|-|
 | Item ID | `ecgpbbgkegbikflfbhamkdcehnkbgnhf` |
-| Version 1.0.0 | submitted on December 28, 2026, waiting for review |
+| Version 1.0.0 | submitted on December 28, 2026, live since December 29, 2026 |
 | After approval | Google publishes it without another click |
 
 The store page of an item in review redirects to an address with `empty-title`
 in it. Once the page opens under its real name, the extension is live.
-
-## After the first approval
-
-1. In `README.md`, leave only the store link in the Install section.
-2. In the [v1.0.0 release](https://github.com/dineeek/drzavni-natjecaji/releases/tag/v1.0.0),
-   replace the "waiting for review" sentence with the store link.
-3. Update the status table above.
 
 If Google rejects the item, the reason is in the dashboard and in the email to
 the publisher. Fix it, raise the version and upload a new zip.
